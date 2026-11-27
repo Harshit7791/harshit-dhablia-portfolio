@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/skills", "destination": "/skills/index.html" },
+    { "source": "/contributions", "destination": "/contributions/index.html" },
+    { "source": "/projects", "destination": "/projects/index.html" },
+    { "source": "/education-achievements", "destination": "/education-achievements/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" }
+  ]
+}

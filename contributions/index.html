@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S&amp;AI Open-Source Contributions — Harshit Dhablia</title>
+  <meta name="description" content="Detailed documentation of 10 verified open-source pull requests authored by Harshit Dhablia on the S-AI-Projects/bash repository, complete with problem analysis, diffs, and test validation.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../index.html" class="brand-link">
+        <div class="brand-logo-icon">
+          &lt;H&#47;&gt;
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Harshit<span class="brand-dot">.dev</span></span>
+          <span class="brand-subtitle">Harshit Dhablia &bull; Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link">About Me</a>
+        <a href="../skills/index.html" class="nav-link">Skills</a>
+        <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+        <a href="../projects/index.html" class="nav-link">Projects</a>
+        <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+        <a href="../contact/index.html" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+      <a href="../index.html" class="nav-link">About Me</a>
+      <a href="../skills/index.html" class="nav-link">Skills</a>
+      <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+      <a href="../projects/index.html" class="nav-link">Projects</a>
+      <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+      <a href="../contact/index.html" class="nav-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="content-container">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <span class="page-pretitle">Section 03 &bull; Academic Assessment</span>
+        <h1 class="page-title">S&amp;AI Open-Source Contributions</h1>
+        <p class="page-description">
+          A transparent, verified record of 10 individual pull requests contributed to the <a href="https://github.com/S-AI-Projects/bash" target="_blank" rel="noopener noreferrer"><strong>S-AI-Projects/bash</strong></a> upstream repository. Each entry reflects the verified GitHub PR status, detailed problem analysis, exact code modifications, and real test validation results.
+        </p>
+      </header>
+
+      <!-- Repository Overview & Learning Reflection -->
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        <div class="info-card">
+          <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem;">
+            Repository &amp; Scope Overview
+          </h2>
+          <p style="font-size: 0.925rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">
+            The <strong>S-AI-Projects/bash</strong> repository is the official academic fork of the Exercism Bash track used for software engineering instruction at Newton School of Technology.
+          </p>
+          <ul style="list-style: none; font-size: 0.875rem; color: var(--text-secondary);">
+            <li style="margin-bottom: 0.35rem;">&bull; <strong>Upstream Repo:</strong> <a href="https://github.com/S-AI-Projects/bash" target="_blank" rel="noopener noreferrer">github.com/S-AI-Projects/bash</a></li>
+            <li style="margin-bottom: 0.35rem;">&bull; <strong>Author Profile:</strong> <a href="https://github.com/Harshit7791" target="_blank" rel="noopener noreferrer">github.com/Harshit7791</a> (Student ID: <code>e26b07f1068</code>)</li>
+            <li style="margin-bottom: 0.35rem;">&bull; <strong>Tasks Assigned &amp; Submitted:</strong> Exactly 10 (R05-T051 to R05-T060)</li>
+            <li>&bull; <strong>Verified GitHub Status:</strong> All 10 PRs are currently <strong>Open</strong> and undergoing review.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem;">
+            Key Learnings &amp; Engineering Disciplines
+          </h2>
+          <p style="font-size: 0.925rem; color: var(--text-secondary); line-height: 1.6;">
+            Working across these 10 tasks provided extensive hands-on experience in production open-source practices:
+          </p>
+          <ul style="list-style: none; font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">
+            <li style="margin-bottom: 0.35rem;">&bull; <strong>Testing Frameworks:</strong> Bats (Bash Automated Testing System) test suites, Jinja2 template generation, and mutation testing.</li>
+            <li style="margin-bottom: 0.35rem;">&bull; <strong>Code Quality Standards:</strong> Enforcing the Google Shell Style Guide, eliminating <code style="font-family: var(--font-mono); font-size: 0.8rem;">shellcheck -o all</code> warnings, and running <code style="font-family: var(--font-mono); font-size: 0.8rem;">ruff</code> linter checks.</li>
+            <li style="margin-bottom: 0.35rem;">&bull; <strong>Algorithmic Thinking:</strong> Optimizing trial division search space ($O(\sqrt{n})$) and implementing LIFO stack array algorithms in shell script.</li>
+            <li>&bull; <strong>Rigorous Documentation:</strong> Producing markdown findings records, benchmark logs, and clear reproduction steps.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="contributions-stats-bar">
+        <div class="stat-box">
+          <div class="stat-number">10</div>
+          <div class="stat-label">Tasks Assigned</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">10</div>
+          <div class="stat-label">Pull Requests Opened</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">10</div>
+          <div class="stat-label">Under Active Review</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Validation Pass Rate</div>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="controls-bar">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="pr-search-input" class="search-input" placeholder="Search tasks by ID (e.g. R05-T051), exercise name, or keyword...">
+        </div>
+
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all">All (10)</button>
+          <button class="filter-pill" data-filter="bug-fix">Bug Fix</button>
+          <button class="filter-pill" data-filter="tests">Tests</button>
+          <button class="filter-pill" data-filter="performance">Performance</button>
+          <button class="filter-pill" data-filter="documentation">Documentation</button>
+          <button class="filter-pill" data-filter="maintenance">Maintenance</button>
+          <button class="filter-pill" data-filter="new-feature">New Exercise</button>
+        </div>
+      </div>
+
+      <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Showing <span id="visible-pr-count" style="font-weight: 700; color: var(--text-primary);">10</span> of 10 tasks.
+      </div>
+
+      <!-- Contribution Cards Container -->
+      <div id="tasks-container">
+
+        <!-- 1. Task R05-T051 -->
+        <article class="task-card" data-category="bug-fix tests documentation">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T051</span>
+              <div class="task-badges">
+                <span class="type-badge">Bug Fix</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Resolve unexplained exclusion of 'no items' in knapsack</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/92" target="_blank" rel="noopener noreferrer">#92</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T051</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Exercise:</strong> <code>knapsack</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 2 (+130 / -1)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  The canonical test case <code>no items</code> was marked with <code>include = false</code> in <code>exercises/practice/knapsack/.meta/tests.toml</code> without any documented technical explanation.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  Upstream <code>problem-specifications</code> defined two separate entries for "no items": legacy UUID <code>a4d7d2f0-ad8a-460c-86f3-88ba709d41a7</code> (where <code>items</code> was incorrectly typed as an empty object <code>{}</code>) and reimplementing UUID <code>3993a824-c20e-493d-b3c9-ee8a7753ee59</code> (correctly typed as an empty array <code>[]</code>). The arbitrary exclusion in <code>tests.toml</code> caused confusion regarding test coverage completeness.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  Tested <code>exercises/practice/knapsack/.meta/example.sh</code> to confirm Bash handles empty item lists natively without error, returning <code>0</code> and exiting 0. Removed the unnecessary <code>include = false</code> exclusion flag on UUID <code>a4d7d2f0...</code> in <code>tests.toml</code>, and documented complete canonical investigation and algorithm analysis in <code>work/R05-T051/findings.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  Because the test for <code>no items</code> was already generated via the reimplementing UUID, removing the redundant exclusion maintains strict synchronization with canonical specifications without breaking existing Bats test outputs.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Ran <code>python3 bin/generate_tests --no-pull knapsack</code> (regenerated test suite matched cleanly); confirmed <code>git diff --exit-code knapsack.bats</code> returned exit status 0; passed <code>bin/validate_one_exercise exercises/practice/knapsack</code> (all 8 tests passed, including <code>ok 1 no items</code>); passed <code>bin/configlet lint</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/6" target="_blank" rel="noopener noreferrer">#6</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/92" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #92
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. Task R05-T052 -->
+        <article class="task-card" data-category="tests maintenance">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T052</span>
+              <div class="task-badges">
+                <span class="type-badge">Tests &bull; Maintenance</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Create .meta/template.j2 for grep</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/93" target="_blank" rel="noopener noreferrer">#93</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T052</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Exercise:</strong> <code>grep</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 3 (+170 / -1)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  The <code>grep</code> exercise lacked a test generation template (<code>.meta/template.j2</code>), making it impossible to regenerate the 25 Bats tests automatically when canonical test data was updated.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  Running <code>bin/generate_tests grep</code> would fail to recreate the specialized fixture setup (creating <code>iliad.txt</code>, <code>midsummer-night.txt</code>, and <code>paradise-lost.txt</code>) and teardown logic needed for file-based grep testing.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  Created <code>exercises/practice/grep/.meta/template.j2</code> (63 lines). Implemented <code>setup()</code> to instantiate the three fixture text files with verbatim text matching canonical specifications, added <code>teardown()</code> to clean them up, and built Jinja2 looping over all 25 canonical test cases with appropriate flags, file arrays, and multiline expected output. Documented in <code>work/R05-T052/findings.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  Ensures full reproducibility of the <code>grep.bats</code> suite from upstream data while respecting track-specific test runner conventions and avoiding orphaned temporary fixture files.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Regenerated <code>grep.bats</code> using <code>bin/generate_tests --no-pull grep</code> and confirmed zero unexpected diffs against the existing suite; verified all 25 tests pass via <code>bin/validate_one_exercise exercises/practice/grep</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/52" target="_blank" rel="noopener noreferrer">#52</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/93" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #93
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. Task R05-T053 -->
+        <article class="task-card" data-category="tests">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T053</span>
+              <div class="task-badges">
+                <span class="type-badge">Tests &bull; Mutation Analysis</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Add missing ocr-numbers test coverage via mutation testing</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/94" target="_blank" rel="noopener noreferrer">#94</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T053</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Exercise:</strong> <code>ocr-numbers</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 11 (+453 / -1)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  The test suite for <code>ocr-numbers</code> evaluated row-count validation using only a single 3-line input (an odd number).
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  Mutation testing revealed a critical coverage gap: when the modulo check in <code>example.sh</code> was mutated from <code>% 4</code> to <code>% 2</code>, the mutant survived undetected because <code>3 % 2 != 0</code> and <code>3 % 4 != 0</code> behave identically!
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  Modified <code>exercises/practice/ocr-numbers/.meta/template.j2</code> to inject a track-specific test case with <strong>2 lines</strong> (even, but not divisible by 4) and regenerated <code>ocr_numbers.bats</code>. Built a comprehensive mutation test harness with 7 distinct mutants (<code>mutant1.sh</code> to <code>mutant7.sh</code>) and an automated runner <code>run_mutants.sh</code> in <code>work/R05-T053/</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  A 2-line input specifically challenges the boundary condition where the line count is divisible by 2 but not by 4, guaranteeing that surviving mutants with relaxed modulo constraints are immediately caught and killed.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Executed <code>work/R05-T053/run_mutants.sh</code>: verified that all 7 mutants were successfully killed by the updated Bats test suite, while the correct reference solution passed all 17 tests.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/53" target="_blank" rel="noopener noreferrer">#53</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/94" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #94
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. Task R05-T054 -->
+        <article class="task-card" data-category="maintenance">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T054</span>
+              <div class="task-badges">
+                <span class="type-badge">Style Guide &bull; ShellCheck</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Bring diamond example.sh up to style guide and shellcheck</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/95" target="_blank" rel="noopener noreferrer">#95</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T054</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Exercise:</strong> <code>diamond</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 2 (+136 / -59)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  The reference solution <code>exercises/practice/diamond/.meta/example.sh</code> used legacy Bash syntax, global variables, and failed strict static analysis.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  Running <code>shellcheck -o all</code> produced multiple warnings, and the file violated the Google Shell Style Guide mandated by the repository's <code>POLICIES.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  Completely refactored <code>example.sh</code> (+77 / -59 lines). Encapsulated logic inside <code>main "$@"</code>, declared scoped integer variables with <code>local -i</code>, standardized variable naming, fixed quoting to prevent word splitting, and ensured clean status returns. Documented each rule adherence in <code>work/R05-T054/findings.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  Modernizing the script ensures that students studying reference solutions see clean, safe, idiomatic Bash patterns without regressions in diamond generation output.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Ran <code>shellcheck -o all exercises/practice/diamond/.meta/example.sh</code> (reported 0 warnings); validated with <code>bin/validate_one_exercise exercises/practice/diamond</code> (all test cases passed).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/54" target="_blank" rel="noopener noreferrer">#54</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/95" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #95
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. Task R05-T055 -->
+        <article class="task-card" data-category="performance">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T055</span>
+              <div class="task-badges">
+                <span class="type-badge">Performance Improvement</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Speed up prime-factors example solution</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/96" target="_blank" rel="noopener noreferrer">#96</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T055</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Exercise:</strong> <code>prime-factors</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 3 (+113 / -13)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  The <code>prime-factors</code> reference solution performed naive trial division by iterating through every consecutive integer $p = 2, 3, 4, 5, 6, \dots$ up to $\sqrt{n}$.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  Testing every even candidate ($4, 6, 8, \dots$) after factor 2 is removed wastes 50% of trial division iterations, creating noticeable latency on large 64-bit integer factorizations in interpreted shell script.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  Optimized <code>exercises/practice/prime-factors/.meta/example.sh</code>: extracted factor 2 in an initial loop (<code>while (( n % 2 == 0 ))</code>), then advanced candidate divisor <code>p</code> by 2 starting at 3 (<code>(( p += 2 ))</code>), eliminating all redundant even candidate tests while preserving <code>(( p * p &lt;= n ))</code> early termination. Structured under <code>main()</code> with scoped <code>local -i</code> and <code>local -a</code> variables. Created benchmark candidate in <code>work/R05-T055/fast.sh</code> and benchmark records in <code>work/R05-T055/findings.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  Halving the search space directly reduces arithmetic subshell evaluations by 50% for odd divisors without altering the output array format or algorithmic correctness.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Benchmarked against massive prime inputs in <code>work/R05-T055/findings.md</code> confirming measurable execution speedup; verified full test suite passes with <code>bin/validate_one_exercise exercises/practice/prime-factors</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/55" target="_blank" rel="noopener noreferrer">#55</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/96" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #96
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 6. Task R05-T056 -->
+        <article class="task-card" data-category="documentation">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T056</span>
+              <div class="task-badges">
+                <span class="type-badge">Documentation &bull; Educational</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Document ways to solve matching-brackets</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/98" target="_blank" rel="noopener noreferrer">#98</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T056</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Exercise:</strong> <code>matching-brackets</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 8 (+210 / -0)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  The <code>matching-brackets</code> exercise had no approach documentation in <code>.approaches/</code> to guide students on idiomatic patterns for nested structure validation.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  Students frequently struggle with bracket balancing in Bash, unsure whether to use shell arrays or string parameter replacement.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  Added two complete, verified approach guides with working code snippets:
+                  <br>1) <strong>Array stack (<code>array-stack</code>):</strong> Uses an indexed array as a LIFO stack to achieve optimal $O(n)$ linear-time matching.
+                  <br>2) <strong>Repeated pair removal (<code>repeated-pair-removal</code>):</strong> Strips non-bracket characters and repeatedly eliminates adjacent matching pairs using parameter expansion (<code>${b//...}</code>).
+                  <br>Generated approach UUIDs with <code>bin/configlet uuid</code>, authored <code>config.json</code>, and added <code>introduction.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  Supplies learners with both a theoretically rigorous computer science approach (stack data structure) and a pragmatic shell-native pattern, contrasting their time and space complexity.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Passed <code>bin/configlet lint</code> (verified approaches schema against Exercism specification); verified all approach snippets execute correctly and pass Bats unit tests.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/56" target="_blank" rel="noopener noreferrer">#56</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/98" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #98
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 7. Task R05-T057 -->
+        <article class="task-card" data-category="documentation">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T057</span>
+              <div class="task-badges">
+                <span class="type-badge">Documentation</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Write instructions.append.md for acronym</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/99" target="_blank" rel="noopener noreferrer">#99</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T057</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Exercise:</strong> <code>acronym</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 3 (+145 / -0)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  The <code>acronym</code> exercise lacked track-specific guidance in <code>exercises/practice/acronym/.docs/instructions.append.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  Bash newcomers commonly trigger unintentional pathname expansion (globbing) when unquoted variable expansion encounters wildcard characters like <code>*</code> or <code>?</code> in test strings, resulting in bizarre file-listing bugs.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  Authored <code>instructions.append.md</code> (58 lines) explaining:
+                  <br>&bull; Why unquoted expansions trigger globbing and word splitting.
+                  <br>&bull; How to safely disable globbing with <code>set -f</code> (or <code>set -o noglob</code>) and restore with <code>set +f</code>.
+                  <br>&bull; Handling punctuation boundaries and uppercase conversion via parameter expansion (<code>${var^^}</code>).
+                  <br>Included reference solution in <code>work/R05-T057/solution.sh</code> and documentation findings in <code>work/R05-T057/findings.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  Targeted track instructions help students navigate shell-specific edge cases without giving away the complete solution, aligning with Exercism pedagogical principles.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Verified documentation schema with <code>bin/configlet lint</code>; validated that the demonstrated techniques in <code>work/R05-T057/solution.sh</code> pass all <code>acronym.bats</code> test cases.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/57" target="_blank" rel="noopener noreferrer">#57</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/99" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #99
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 8. Task R05-T058 -->
+        <article class="task-card" data-category="bug-fix maintenance">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T058</span>
+              <div class="task-badges">
+                <span class="type-badge">Metadata &bull; Bug Fix</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Fix resistor-color-trio metadata in config.json</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/100" target="_blank" rel="noopener noreferrer">#100</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T058</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Exercise:</strong> <code>resistor-color-trio</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 2 (+47 / -0)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  In track-level <code>config.json</code>, the <code>resistor-color-trio</code> practice exercise metadata listed topics without including <code>control_flow_loops</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  The canonical reference solution relies centrally on both a <code>for</code> loop (in <code>indexof()</code>) and a <code>while</code> loop (in <code>with_units()</code>). Omitting this topic broke curriculum search tags and syllabus categorization.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  Added <code>"control_flow_loops"</code> to the <code>topics</code> array for <code>resistor-color-trio</code> in <code>config.json</code> in alphabetical order. Documented topic and difficulty rating justification in <code>work/R05-T058/findings.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  Restores metadata parity with actual solution implementations, ensuring that exercise discovery and concept prerequisites match reality.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Passed <code>bin/configlet lint</code>; verified JSON formatting conforms strictly to Exercism schema standards.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/58" target="_blank" rel="noopener noreferrer">#58</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/100" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #100
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 9. Task R05-T059 -->
+        <article class="task-card" data-category="bug-fix maintenance">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T059</span>
+              <div class="task-badges">
+                <span class="type-badge">Python Tooling &bull; Bug Fix</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Friendlier generator error</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/101" target="_blank" rel="noopener noreferrer">#101</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T059</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>File:</strong> <code>bin/generate_tests</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 2 (+195 / -1)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  When <code>problem-specifications</code> was not present in cache directories, running <code>bin/generate_tests</code> crashed with an unhandled Python traceback: <code>LookupError: Could not find problem specs</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  The raw traceback alarmed new contributors by appearing as a fatal script bug, offered no guidance on how to fetch missing specifications, and left an unused <code>import sys</code> on line 13 that failed <code>ruff check</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  In <code>bin/generate_tests</code>, wrapped <code>specs = problem_spec_dir()</code> in a <code>try...except LookupError</code> block in <code>main()</code>. On exception, the script prints actionable recovery instructions (using <code>bin/configlet sync</code> or <code>git clone</code>) directly to <code>sys.stderr</code> and terminates with exit code <code>1</code>. Documented in <code>work/R05-T059/findings.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  Replaces cryptic tracebacks with clear, constructive developer guidance while making legitimate use of <code>sys.exit(1)</code> and <code>sys.stderr</code>, satisfying Python style checks.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Tested missing specs with <code>HOME=$(mktemp -d) bin/generate_tests bob</code> (printed clean instructions, exited 1 with zero traceback); tested normal operation with <code>bin/generate_tests --no-pull bob</code> (exited 0); passed <code>python3 -m ruff check bin/generate_tests</code> with 0 errors.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/59" target="_blank" rel="noopener noreferrer">#59</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/101" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #101
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 10. Task R05-T060 -->
+        <article class="task-card" data-category="new-feature tests documentation">
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T060</span>
+              <div class="task-badges">
+                <span class="type-badge">New Exercise &bull; Full Implementation</span>
+                <span class="status-badge-open">Open</span>
+              </div>
+            </div>
+            <h2 class="task-title">Add missing piecing-it-together exercise to the Bash track</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/102" target="_blank" rel="noopener noreferrer">#102</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T060</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Exercise:</strong> <code>piecing-it-together</code>
+              </span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 11 (+1,173 / -2)
+              </span>
+            </div>
+          </div>
+
+          <div class="task-body">
+            <div class="task-field-grid">
+              <div class="task-field">
+                <span class="task-field-label">Before</span>
+                <p class="task-field-value">
+                  The mathematical practice exercise <code>piecing-it-together</code> existed in canonical <code>problem-specifications</code> but had never been ported or implemented for the Exercism Bash track.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Problem</span>
+                <p class="task-field-value">
+                  The track lacked this practice problem for deductive integer arithmetic, where jigsaw puzzle dimensions must be computed from incomplete parameters (total pieces, border pieces, inside pieces, aspect ratios) or rejected if contradictory.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">My Changes</span>
+                <p class="task-field-value">
+                  Authored the complete exercise from the ground up (+1,173 lines across 11 files):
+                  <br>&bull; Stub script: <code>piecing_it_together.sh</code>
+                  <br>&bull; Idiomatic reference solution: <code>.meta/example.sh</code> (148 lines) implementing equation solving for row/column bounds and contradiction validation.
+                  <br>&bull; Jinja2 test template: <code>.meta/template.j2</code>
+                  <br>&bull; Test suite: <code>piecing_it_together.bats</code> (22 tests)
+                  <br>&bull; Metadata &amp; documentation: <code>config.json</code>, <code>instructions.md</code>, <code>introduction.md</code>, <code>tests.toml</code>, and findings in <code>work/R05-T060/findings.md</code>.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Technical Rationale</span>
+                <p class="task-field-value">
+                  Follows Exercism track contribution guidelines to the letter, providing complete canonical parity, integer math error checking, and thorough Bats testing for future track learners.
+                </p>
+              </div>
+
+              <div class="task-field">
+                <span class="task-field-label">Validation</span>
+                <p class="task-field-value">
+                  Generated test suite cleanly via <code>bin/generate_tests piecing-it-together</code>; validated all 22 tests pass with <code>bin/validate_one_exercise exercises/practice/piecing-it-together</code>; passed <code>bin/configlet lint</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-footer">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/60" target="_blank" rel="noopener noreferrer">#60</a></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/102" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #102
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- No tasks found message (hidden by default) -->
+      <div id="no-tasks-message" style="display: none; text-align: center; padding: 3rem 1.5rem; background-color: var(--bg-surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); margin-bottom: 2rem;">
+        <svg width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--text-muted); margin-bottom: 0.75rem;">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <p style="font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">No tasks match your search</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Try a different keyword or reset the category filter.</p>
+      </div>
+
+      <!-- Bottom Navigation Links -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 1rem;">
+        <a href="../skills/index.html" class="btn btn-secondary">
+          &larr; Back to Skills
+        </a>
+        <a href="../projects/index.html" class="btn btn-primary">
+          Explore Projects &rarr;
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-title">Harshit Dhablia — Portfolio</div>
+        <div class="footer-desc">B.Tech CSE (AI &amp; ML) &bull; Newton School of Technology (2026–2030)</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Harshit7791" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/harshit-dhablia-49512236b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="mailto:harshitdhablia777@gmail.com" class="footer-link">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

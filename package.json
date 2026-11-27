@@ -1,0 +1,22 @@
+{
+  "name": "harshit-dhablia-portfolio",
+  "version": "1.0.0",
+  "description": "Personal Developer Portfolio of Harshit Dhablia — Computer Science Student & Developer at Newton School of Technology",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "serve": "npx serve -l 3000 .",
+    "dev": "python3 -m http.server 3000",
+    "test": "node test/validate_site.js"
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "ai-ml",
+    "newton-school-of-technology",
+    "open-source",
+    "harshit-dhablia"
+  ],
+  "author": "Harshit Dhablia <harshitdhablia777@gmail.com>",
+  "license": "MIT"
+}
