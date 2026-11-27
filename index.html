@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Harshit Dhablia — Portfolio</title>
   <meta name="description" content="Personal developer portfolio of Harshit Dhablia — Computer Science and Engineering (AI & ML) student at Newton School of Technology. Explore projects, technical skills, and open-source contributions.">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -94,65 +97,151 @@
             </div>
           </div>
 
-          <!-- Right Column: Developer Profile Dashboard Card (Fills Right Space Beautifully) -->
+          <!-- Right Column: Interactive Developer Terminal & Playground Widget -->
           <div class="hero-card-side">
-            <div class="dev-profile-card">
-              <div class="dev-card-header">
-                <div class="dev-avatar-wrap">
-                  <div class="dev-avatar">HD</div>
-                  <span class="dev-status-indicator" title="Available for projects &amp; internships"></span>
+            <div class="interactive-terminal-card" id="developer-terminal">
+              <!-- Terminal Topbar with macOS dots, title, and interactive tabs -->
+              <div class="terminal-topbar">
+                <div class="terminal-dots">
+                  <span class="dot dot-red" title="Close"></span>
+                  <span class="dot dot-yellow" title="Minimize"></span>
+                  <span class="dot dot-green" title="Maximize"></span>
                 </div>
-                <div class="dev-info">
-                  <h3>Harshit Dhablia</h3>
-                  <p class="dev-role">Computer Science &amp; AI/ML</p>
-                  <span class="dev-badge-inst">Newton School of Technology</span>
-                </div>
-              </div>
-
-              <div class="dev-stats-grid">
-                <div class="dev-stat-item">
-                  <span class="dev-stat-val">10</span>
-                  <span class="dev-stat-lbl">Open-Source PRs</span>
-                </div>
-                <div class="dev-stat-item">
-                  <span class="dev-stat-val">3</span>
-                  <span class="dev-stat-lbl">Live AI Projects</span>
-                </div>
-                <div class="dev-stat-item">
-                  <span class="dev-stat-val">2030</span>
-                  <span class="dev-stat-lbl">Graduation</span>
+                <div class="terminal-title">harshit@nst: ~/portfolio</div>
+                <div class="terminal-tabs">
+                  <button type="button" class="term-tab active" data-tab="terminal">&gt;_ Terminal</button>
+                  <button type="button" class="term-tab" data-tab="devcard">&#9889; Dev Card</button>
+                  <button type="button" class="term-tab" data-tab="code">&#9654; Run Code</button>
                 </div>
               </div>
 
-              <div class="dev-card-body">
-                <div class="dev-card-row">
-                  <span class="dev-row-icon">📍</span>
-                  <span>Newton School of Technology (2026–2030)</span>
+              <!-- Tab Pane 1: Interactive Terminal -->
+              <div class="term-pane active" id="pane-terminal">
+                <div class="terminal-screen" id="term-screen">
+                  <div class="term-line" style="color: #94a3b8; font-size: 0.75rem; margin-bottom: 0.5rem;">
+                    Harshit Dhablia Interactive CLI &bull; v1.0.0<br>
+                    Type <span class="term-highlight">help</span> or click the quick commands below:
+                  </div>
+                  <div class="term-line">
+                    <span class="term-prompt">visitor@portfolio:~$</span>
+                    <span class="term-cmd">harshit --status</span>
+                  </div>
+                  <div class="term-output">
+                    &bull; Student @ <span class="term-highlight">Newton School of Technology</span> (AI &amp; ML)<br>
+                    &bull; <span style="color: #34d399;">10</span> Open-Source Contributions verified in S&amp;AI Bash<br>
+                    &bull; <span style="color: #38bdf8;">3</span> AI Full-Stack Web Applications deployed live<br>
+                    &bull; Open for internships, technical collaborations &amp; startup projects!
+                  </div>
                 </div>
-                <div class="dev-card-row">
-                  <span class="dev-row-icon">💻</span>
-                  <span>Stack: Python &bull; HTML &bull; CSS &bull; VS Code &bull; Git</span>
+
+                <!-- Quick Command Pills -->
+                <div class="term-quick-cmds">
+                  <span class="term-quick-lbl">Try:</span>
+                  <button type="button" class="cmd-pill" data-cmd="skills">skills</button>
+                  <button type="button" class="cmd-pill" data-cmd="projects">projects</button>
+                  <button type="button" class="cmd-pill" data-cmd="contributions">contributions</button>
+                  <button type="button" class="cmd-pill" data-cmd="contact">contact</button>
+                  <button type="button" class="cmd-pill" data-cmd="clear">clear</button>
                 </div>
-                <div class="dev-card-row">
-                  <span class="dev-row-icon">🚀</span>
-                  <span>Aim: Software Engineering Internships</span>
+
+                <!-- Live Command Input Form -->
+                <form id="term-form" class="terminal-input-row" onsubmit="return false;">
+                  <span class="term-prompt">visitor@portfolio:~$</span>
+                  <input type="text" id="term-input" class="terminal-input" placeholder="type 'skills', 'projects', or 'help'..." autocomplete="off" spellcheck="false">
+                  <button type="submit" class="term-run-btn">Run</button>
+                </form>
+              </div>
+
+              <!-- Tab Pane 2: Developer Profile Card -->
+              <div class="term-pane" id="pane-devcard">
+                <div class="dev-pane-content">
+                  <div class="dev-card-header">
+                    <div class="dev-avatar-wrap">
+                      <div class="dev-avatar">HD</div>
+                      <span class="dev-status-indicator" title="Available for projects &amp; internships"></span>
+                    </div>
+                    <div class="dev-info">
+                      <h3 style="margin: 0; color: #f8fafc;">Harshit Dhablia</h3>
+                      <p class="dev-role" style="margin: 0.15rem 0 0 0; color: #38bdf8;">Computer Science &amp; AI/ML</p>
+                      <span class="dev-badge-inst">Newton School of Technology</span>
+                    </div>
+                  </div>
+
+                  <div class="dev-stats-grid">
+                    <div class="dev-stat-item">
+                      <span class="dev-stat-val">10</span>
+                      <span class="dev-stat-lbl">Open-Source PRs</span>
+                    </div>
+                    <div class="dev-stat-item">
+                      <span class="dev-stat-val">3</span>
+                      <span class="dev-stat-lbl">Live AI Projects</span>
+                    </div>
+                    <div class="dev-stat-item">
+                      <span class="dev-stat-val">2030</span>
+                      <span class="dev-stat-lbl">Graduation</span>
+                    </div>
+                  </div>
+
+                  <div class="dev-card-body">
+                    <div class="dev-card-row">
+                      <span>📍 Newton School of Technology (2026–2030)</span>
+                    </div>
+                    <div class="dev-card-row">
+                      <span>💻 Stack: Python &bull; HTML &bull; CSS &bull; VS Code &bull; Git</span>
+                    </div>
+                    <div class="dev-card-row">
+                      <span>🚀 Aim: Software Engineering Internships &amp; Startup</span>
+                    </div>
+                  </div>
+
+                  <div class="dev-card-actions">
+                    <a href="https://github.com/Harshit7791" target="_blank" rel="noopener noreferrer" class="dev-pill-btn github">
+                      <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                      GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/harshit-dhablia-49512236b/" target="_blank" rel="noopener noreferrer" class="dev-pill-btn linkedin">
+                      <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                      LinkedIn
+                    </a>
+                    <a href="mailto:harshitdhablia777@gmail.com" class="dev-pill-btn email">
+                      <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                      Email
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              <div class="dev-card-actions">
-                <a href="https://github.com/Harshit7791" target="_blank" rel="noopener noreferrer" class="dev-pill-btn github">
-                  <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                  GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/harshit-dhablia-49512236b/" target="_blank" rel="noopener noreferrer" class="dev-pill-btn linkedin">
-                  <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                  LinkedIn
-                </a>
-                <a href="mailto:harshitdhablia777@gmail.com" class="dev-pill-btn email">
-                  <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                  Email
-                </a>
+              <!-- Tab Pane 3: Interactive Python Code Playground -->
+              <div class="term-pane" id="pane-code">
+                <div class="code-editor-wrap">
+                  <pre class="code-pre"><code><span class="code-keyword">class</span> <span class="code-fn">Developer</span>:
+    <span class="code-keyword">def</span> <span class="code-fn">__init__</span>(self):
+        self.name = <span class="code-string">"Harshit Dhablia"</span>
+        self.college = <span class="code-string">"Newton School of Tech"</span>
+        self.year = <span class="code-string">"1st Year (AI &amp; ML)"</span>
+        self.skills = [<span class="code-string">"Python"</span>, <span class="code-string">"HTML"</span>, <span class="code-string">"CSS"</span>, <span class="code-string">"VS Code"</span>]
+        self.open_source = <span class="code-bool">True</span>
+
+    <span class="code-keyword">def</span> <span class="code-fn">get_goal</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">"Build software &amp; launch tech startup 🚀"</span>
+
+harshit = Developer()
+print(f<span class="code-string">"{harshit.name} &bull; {harshit.get_goal()}"</span>)</code></pre>
+
+                  <div class="code-runner-controls">
+                    <span style="font-size: 0.75rem; color: #94a3b8; font-family: var(--font-mono);">Python 3.12 (Simulated Runtime)</span>
+                    <button type="button" id="run-code-btn" class="run-code-btn">
+                      <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      Run Code
+                    </button>
+                  </div>
+
+                  <div class="code-output-box" id="code-output-box">
+                    Click &ldquo;Run Code&rdquo; above to execute the snippet...
+                  </div>
+                </div>
               </div>
+
             </div>
           </div>
 
@@ -311,6 +400,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=2.2"></script>
 </body>
 </html>

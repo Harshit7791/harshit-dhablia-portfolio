@@ -1,6 +1,6 @@
 /* ==========================================================================
    Harshit Dhablia — Developer Portfolio Master Stylesheet
-   Contemporary, vibrant developer design with colorful accents & polished typography.
+   Contemporary, vibrant developer design with colorful accents & interactive terminal.
    ========================================================================== */
 
 :root {
@@ -59,7 +59,7 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --container-max: 1180px;
+  --container-max: 1200px;
   --nav-height: 76px;
 }
 
@@ -84,8 +84,8 @@ body {
   display: flex;
   flex-direction: column;
   background-image: 
-    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.03) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.03) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.035) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.035) 0px, transparent 50%);
 }
 
 a {
@@ -321,7 +321,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Hero Section (About Me 2-Column Balanced Layout)
+   Hero Section (2-Column Balanced Layout with Interactive Right Widget)
    ========================================================================== */
 
 .hero-section {
@@ -332,8 +332,8 @@ a:hover {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 3rem;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.75rem;
   align-items: center;
 }
 
@@ -400,38 +400,231 @@ a:hover {
   align-items: center;
 }
 
-/* Right Side: Developer Dashboard Card */
-.dev-profile-card {
-  background: linear-gradient(145deg, #ffffff, #f8fafc);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+/* ==========================================================================
+   Interactive Terminal & Dev Card Widget (Right Side)
+   ========================================================================== */
+
+.hero-card-side {
+  width: 100%;
+}
+
+.interactive-terminal-card {
+  background: #0f172a;
+  border: 1px solid #334155;
   border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-md);
-  position: relative;
+  box-shadow: 0 16px 32px -4px rgba(15, 23, 42, 0.25), 0 4px 8px -2px rgba(15, 23, 42, 0.15);
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.dev-profile-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, #2563eb, #06b6d4, #8b5cf6);
+.interactive-terminal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px -4px rgba(15, 23, 42, 0.35);
 }
 
-.dev-profile-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
+.terminal-topbar {
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.terminal-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-red { background-color: #ef4444; }
+.dot-yellow { background-color: #f59e0b; }
+.dot-green { background-color: #10b981; }
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.terminal-tabs {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.term-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.term-tab:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.term-tab.active {
+  background: #334155;
+  color: #38bdf8;
+  border-color: #475569;
+}
+
+/* Terminal Panes */
+.term-pane {
+  display: none;
+  padding: 1.25rem;
+}
+
+.term-pane.active {
+  display: block;
+}
+
+.terminal-screen {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #f1f5f9;
+  line-height: 1.6;
+  min-height: 180px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.terminal-screen::-webkit-scrollbar {
+  width: 4px;
+}
+.terminal-screen::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+.term-line {
+  margin-bottom: 0.4rem;
+  word-break: break-all;
+}
+
+.term-prompt {
+  color: #38bdf8;
+  font-weight: 700;
+  margin-right: 0.4rem;
+}
+
+.term-cmd {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.term-output {
+  color: #cbd5e1;
+  font-size: 0.825rem;
+  margin-bottom: 0.75rem;
+  padding-left: 0.5rem;
+  border-left: 2px solid #334155;
+}
+
+.term-highlight {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+.term-quick-cmds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+  align-items: center;
+}
+
+.term-quick-lbl {
+  font-size: 0.725rem;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  margin-right: 0.2rem;
+}
+
+.cmd-pill {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cmd-pill:hover {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: var(--radius-md);
+  padding: 0.45rem 0.75rem;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+}
+
+.term-run-btn {
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  border: none;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.term-run-btn:hover {
+  opacity: 0.9;
+}
+
+/* Pane 2: Dev Profile Card */
+.dev-pane-content {
+  color: #f8fafc;
 }
 
 .dev-card-header {
   display: flex;
   align-items: center;
   gap: 1.15rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .dev-avatar-wrap {
@@ -439,42 +632,42 @@ a:hover {
 }
 
 .dev-avatar {
-  width: 62px;
-  height: 62px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #1d4ed8, #0284c7);
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   letter-spacing: -0.02em;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
 }
 
 .dev-status-indicator {
   position: absolute;
   bottom: -2px;
   right: -2px;
-  width: 15px;
-  height: 15px;
-  background-color: var(--accent-emerald);
-  border: 3px solid #ffffff;
+  width: 14px;
+  height: 14px;
+  background-color: #10b981;
+  border: 3px solid #0f172a;
   border-radius: 50%;
 }
 
 .dev-info h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
-  color: var(--text-primary);
+  color: #f8fafc;
   line-height: 1.2;
 }
 
 .dev-role {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--primary-blue);
+  color: #38bdf8;
   margin-top: 0.15rem;
 }
 
@@ -482,55 +675,51 @@ a:hover {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: #94a3b8;
   margin-top: 0.2rem;
 }
 
 .dev-stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  background: linear-gradient(135deg, #f1f5f9, #f8fafc);
-  border: 1px solid var(--border-subtle);
+  gap: 0.65rem;
+  background: #1e293b;
+  border: 1px solid #334155;
   border-radius: var(--radius-md);
-  padding: 1rem 0.75rem;
-  margin-bottom: 1.5rem;
+  padding: 0.85rem 0.5rem;
+  margin-bottom: 1.25rem;
   text-align: center;
 }
 
 .dev-stat-val {
   display: block;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 800;
-  color: var(--primary-blue);
+  color: #38bdf8;
   line-height: 1.1;
 }
 
 .dev-stat-lbl {
-  font-size: 0.725rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--text-muted);
+  color: #94a3b8;
 }
 
 .dev-card-body {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
 }
 
 .dev-card-row {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-}
-
-.dev-row-icon {
-  font-size: 1rem;
 }
 
 .dev-card-actions {
@@ -546,36 +735,78 @@ a:hover {
   gap: 0.4rem;
   padding: 0.55rem 0.75rem;
   border-radius: var(--radius-sm);
-  font-size: 0.825rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-decoration: none;
   transition: all 0.2s ease;
-  border: 1px solid var(--border-subtle);
-  background-color: #ffffff;
-  color: var(--text-primary);
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #f1f5f9;
 }
 
 .dev-pill-btn:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
 }
 
-.dev-pill-btn.github:hover {
-  background-color: #0f172a;
-  color: #ffffff;
-  border-color: #0f172a;
+/* Pane 3: Interactive Code Runner */
+.code-editor-wrap {
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
 }
 
-.dev-pill-btn.linkedin:hover {
-  background-color: #0a66c2;
-  color: #ffffff;
-  border-color: #0a66c2;
+.code-pre {
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+  overflow-x: auto;
 }
 
-.dev-pill-btn.email:hover {
-  background-color: var(--primary-blue);
+.code-keyword { color: #f43f5e; font-weight: 700; }
+.code-fn { color: #38bdf8; }
+.code-string { color: #34d399; }
+.code-bool { color: #f59e0b; }
+
+.code-runner-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.run-code-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
   color: #ffffff;
-  border-color: var(--primary-blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: transform 0.15s ease;
+}
+
+.run-code-btn:hover {
+  transform: translateY(-1px);
+}
+
+.code-output-box {
+  background: #020617;
+  border: 1px dashed #334155;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  min-height: 48px;
 }
 
 /* ==========================================================================
@@ -813,7 +1044,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Revamped Skills Page (Vibrant, Clean, with VS Code)
+   Skills Grid & Cards
    ========================================================================== */
 
 .skill-category-block {
