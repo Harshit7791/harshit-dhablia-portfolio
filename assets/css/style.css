@@ -359,11 +359,11 @@ a:hover {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 4rem;
+  grid-template-columns: 1fr 400px;
+  gap: 3rem;
   align-items: center;
   min-height: calc(100vh - var(--nav-height));
-  padding: 4rem 0 5rem;
+  padding: 3.5rem 0 4.5rem;
 }
 
 /* -- Eyebrow / Label -- */
@@ -371,7 +371,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -379,9 +379,9 @@ a:hover {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
-  padding: 0.36rem 0.9rem;
+  padding: 0.33rem 0.85rem;
   box-shadow: var(--shadow-xs);
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.2rem;
 }
 
 .hero-availability-dot {
@@ -401,38 +401,38 @@ a:hover {
 
 /* -- Name -- */
 .hero-name {
-  font-size: clamp(2.75rem, 5vw, 4.25rem);
+  font-size: clamp(2.6rem, 4.8vw, 4rem);
   font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 0.95;
   color: var(--text-primary);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 /* -- Role headline -- */
 .hero-role {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 /* -- Bio bullet list -- */
 .hero-bio-list {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
 }
 
 .hero-bio-item {
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.55;
 }
@@ -447,11 +447,11 @@ a:hover {
 }
 
 .hero-personal-desc {
-  font-size: 0.95rem;
+  font-size: 0.925rem;
   line-height: 1.65;
-  color: var(--text-secondary);
-  margin-bottom: 1.15rem;
-  max-width: 580px;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+  max-width: 560px;
 }
 
 /* =====================================================
@@ -461,9 +461,9 @@ a:hover {
   background: var(--bg-surface);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
-  padding: 1.2rem 1.4rem;
-  margin-bottom: 1.75rem;
-  max-width: 580px;
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 1.65rem;
+  max-width: 560px;
   width: 100%;
   box-shadow: var(--shadow-sm);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -478,20 +478,20 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
 .mindset-header-left {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .mindset-icon-box {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
   display: flex;
@@ -507,7 +507,7 @@ a:hover {
 }
 
 .mindset-title {
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -516,21 +516,21 @@ a:hover {
 }
 
 .mindset-subtitle {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-muted);
-  margin-top: 0.15rem;
+  margin-top: 0.1rem;
 }
 
 .mindset-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.7rem;
+  gap: 0.3rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 0.22rem 0.65rem;
+  padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
   background: #ecfdf5;
   color: #047857;
@@ -540,8 +540,8 @@ a:hover {
 
 .mindset-badge::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: #10b981;
 }
@@ -549,14 +549,14 @@ a:hover {
 .mindset-divider {
   height: 1px;
   background: var(--border-subtle);
-  margin: 0.85rem 0;
+  margin: 0.75rem 0;
 }
 
 .mindset-code-block {
   font-family: var(--font-mono);
-  font-size: 0.92rem;
-  line-height: 1.7;
-  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  padding: 0.15rem 0.4rem;
   color: var(--text-primary);
 }
 
@@ -565,7 +565,7 @@ a:hover {
 }
 
 .mindset-code-line.indent {
-  padding-left: 1.75rem;
+  padding-left: 1.5rem;
 }
 
 .mindset-code-block .code-kw {
@@ -586,20 +586,20 @@ a:hover {
 .mindset-footer {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 
 .mindset-footer-title {
-  font-size: 0.98rem;
+  font-size: 0.9rem;
   font-weight: 800;
   color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 
 .mindset-footer-desc {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
-  line-height: 1.55;
+  line-height: 1.5;
   margin: 0;
 }
 
@@ -652,7 +652,7 @@ a:hover {
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.65rem;
   align-items: center;
 }
 
@@ -703,12 +703,12 @@ a:hover {
 .hero-visual-card {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 380px;
   background: var(--bg-surface);
   border: 1px solid var(--border-card);
   border-top: 3px solid var(--primary-blue);
-  border-radius: 22px;
-  padding: 2rem;
+  border-radius: 20px;
+  padding: 1.75rem;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -969,7 +969,7 @@ a:hover {
    ===================================================== */
 
 .explore-section {
-  padding: 3.5rem 0;
+  padding: 3rem 0 3.5rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -977,13 +977,13 @@ a:hover {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
   flex-wrap: wrap;
 }
 
 .section-accent-line {
   width: 4px;
-  min-height: 48px;
+  min-height: 44px;
   align-self: stretch;
   background: linear-gradient(180deg, #2563eb, #06b6d4);
   border-radius: 4px;
@@ -992,7 +992,7 @@ a:hover {
 }
 
 .section-title {
-  font-size: 1.65rem;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--text-primary);
@@ -1000,7 +1000,7 @@ a:hover {
 }
 
 .section-subtitle {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   margin-top: 0.3rem;
   font-weight: 500;
@@ -1031,7 +1031,7 @@ a:hover {
   background: white;
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
+  padding: 1.5rem;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   position: relative;
   overflow: hidden;
@@ -3467,8 +3467,8 @@ textarea.form-control {
 
 @media (max-width: 1100px) {
   .hero-grid {
-    grid-template-columns: 1fr 360px;
-    gap: 2.5rem;
+    grid-template-columns: 1fr 340px;
+    gap: 2.25rem;
   }
   .explore-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -3492,15 +3492,15 @@ textarea.form-control {
   }
 
   .mindset-card {
-    padding: 1.15rem 1.25rem;
+    padding: 1rem 1.15rem;
   }
 
   .mindset-header {
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .mindset-code-block {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
   }
 
   .hero-stats-row {
@@ -3587,15 +3587,15 @@ textarea.form-control {
   }
 
   .mindset-card {
-    padding: 1.15rem 1.25rem;
+    padding: 1rem 1.15rem;
   }
 
   .mindset-header {
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .mindset-code-block {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
   }
 
   .hero-stats-row {
