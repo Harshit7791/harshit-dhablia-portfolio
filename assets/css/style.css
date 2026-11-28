@@ -454,6 +454,155 @@ a:hover {
   max-width: 580px;
 }
 
+/* =====================================================
+   MY DEVELOPER MINDSET CARD
+   ===================================================== */
+.mindset-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 2rem;
+  max-width: 580px;
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mindset-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.mindset-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mindset-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mindset-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-blue);
+  flex-shrink: 0;
+}
+
+.mindset-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.mindset-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.mindset-subtitle {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.mindset-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  white-space: nowrap;
+}
+
+.mindset-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.mindset-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 1rem 0;
+}
+
+.mindset-code-block {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  padding: 0.25rem 0.5rem;
+  color: var(--text-primary);
+}
+
+.mindset-code-line {
+  white-space: pre;
+}
+
+.mindset-code-line.indent {
+  padding-left: 1.75rem;
+}
+
+.mindset-code-block .code-kw {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.mindset-code-block .code-cond {
+  color: #0284c7;
+  font-weight: 600;
+}
+
+.mindset-code-block .code-fn {
+  color: #059669;
+  font-weight: 600;
+}
+
+.mindset-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mindset-footer-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.mindset-footer-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
 /* -- Stats row -- */
 .hero-stats-row {
   display: flex;
@@ -3342,6 +3491,18 @@ textarea.form-control {
     max-width: 100%;
   }
 
+  .mindset-card {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .mindset-header {
+    gap: 0.75rem;
+  }
+
+  .mindset-code-block {
+    font-size: 0.85rem;
+  }
+
   .hero-stats-row {
     width: 100%;
     justify-content: space-evenly;
@@ -3423,6 +3584,18 @@ textarea.form-control {
 
   .hero-subtitle {
     font-size: 1.15rem;
+  }
+
+  .mindset-card {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .mindset-header {
+    gap: 0.75rem;
+  }
+
+  .mindset-code-block {
+    font-size: 0.85rem;
   }
 
   .hero-stats-row {
@@ -3689,6 +3862,68 @@ textarea.form-control {
 
 [data-theme="dark"] .hero-bio-item {
   color: var(--text-secondary);
+}
+
+[data-theme="dark"] .mindset-card {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .mindset-card:hover {
+  border-color: var(--border-hover);
+}
+
+[data-theme="dark"] .mindset-icon-box {
+  background: #1e293b;
+  border-color: #334155;
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .mindset-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .mindset-subtitle {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .mindset-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="dark"] .mindset-badge::before {
+  background: #34d399;
+}
+
+[data-theme="dark"] .mindset-divider {
+  background: var(--border-subtle);
+}
+
+[data-theme="dark"] .mindset-code-block {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .mindset-code-block .code-kw {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .mindset-code-block .code-cond {
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .mindset-code-block .code-fn {
+  color: #34d399;
+}
+
+[data-theme="dark"] .mindset-footer-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .mindset-footer-desc {
+  color: var(--text-muted);
 }
 
 [data-theme="dark"] .hero-stats-row {
