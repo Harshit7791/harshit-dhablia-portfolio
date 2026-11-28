@@ -135,11 +135,11 @@ a:hover {
   width: 44px;
   height: 44px;
   border-radius: 11px;
-  background: linear-gradient(145deg, #1e40af 0%, #2563eb 45%, #0891b2 100%);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(37,99,235,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+  box-shadow: 0 2px 10px rgba(37,99,235,0.38), 0 1px 2px rgba(0,0,0,0.12);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   flex-shrink: 0;
   position: relative;
@@ -147,23 +147,21 @@ a:hover {
 }
 
 .brand-logo-icon::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 60%);
-  border-radius: inherit;
-  pointer-events: none;
+  content: none;
 }
 
 .brand-logo-icon svg {
+  width: 44px;
+  height: 44px;
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+  border-radius: 11px;
 }
 
 .brand-link:hover .brand-logo-icon {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 6px 18px rgba(6,182,212,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 8px 24px rgba(6,182,212,0.45), 0 2px 6px rgba(0,0,0,0.15);
 }
 
 .brand-text {
@@ -3151,21 +3149,21 @@ textarea.form-control {
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: linear-gradient(145deg, #1e40af 0%, #2563eb 45%, #0891b2 100%);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(37,99,235,0.3), inset 0 1px 0 rgba(255,255,255,0.12);
+  box-shadow: 0 2px 8px rgba(37,99,235,0.3);
   position: relative;
   overflow: hidden;
 }
 .footer-logo-icon::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
-  pointer-events: none;
+  content: none;
+}
+.footer-logo-icon svg {
+  border-radius: 8px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
 }
 
 .footer-left {
@@ -4373,34 +4371,39 @@ textarea.form-control {
    DARK MODE — EXPLORE CARDS FIX (v3.4)
    ===================================================== */
 
+/* =====================================================
+   DARK MODE — EXPLORE CARDS (v3.8 — full contrast fix)
+   ===================================================== */
 [data-theme="dark"] .explore-card {
-  background: #111827;
-  border-color: #1e293b;
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
 }
 
 [data-theme="dark"] .explore-card:hover {
-  border-color: #2563eb;
-  box-shadow: 0 8px 28px rgba(37,99,235,0.18);
+  border-color: #2563eb !important;
+  box-shadow: 0 8px 28px rgba(37,99,235,0.22) !important;
 }
 
 [data-theme="dark"] .explore-title {
-  color: #f1f5f9;
+  color: #f1f5f9 !important;
 }
 
 [data-theme="dark"] .explore-desc {
-  color: #94a3b8;
+  color: #cbd5e1 !important;
 }
 
 [data-theme="dark"] .explore-link {
-  color: #60a5fa;
+  color: #60a5fa !important;
 }
 
 [data-theme="dark"] .explore-link:hover {
-  color: #93c5fd;
+  color: #93c5fd !important;
+  text-decoration: underline;
 }
 
 [data-theme="dark"] .explore-icon-wrap {
-  background: rgba(37,99,235,0.15) !important;
+  background: rgba(37,99,235,0.18) !important;
   color: #60a5fa !important;
 }
 
