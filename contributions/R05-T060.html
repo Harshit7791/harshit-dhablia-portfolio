@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R05-T060 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
-  <meta name="description" content="Detailed engineering case study for R05-T060 (Add missing piecing-it-together exercise to the Bash track) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <meta name="description" content="Detailed engineering case study for R05-T060 (Add missing piecing-it-together exercise to the Bash track) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, branch changes, and validation evidence.">
   <script>
     (function() {
       try {
@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3.3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,22 +110,19 @@
               <div class="task-badges">
                 <span class="type-badge">New Exercise &bull; Full Port</span>
                 <span class="status-badge-open">
-                  <span class="status-dot-pulse"></span> Open
+                  <span class="status-dot-pulse"></span> Open · Awaiting Review
                 </span>
               </div>
             </div>
             <h2 class="task-title">Add missing piecing-it-together exercise to the Bash track</h2>
             <div class="task-meta-bar">
               <span class="task-meta-item">
-                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/102" target="_blank" rel="noopener noreferrer">#102</a>
+                <strong>Pull Request:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/102" target="_blank" rel="noopener noreferrer">#102</a>
               </span>
               <span class="task-meta-item">
-                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T060</code>
+                <strong>Issue:</strong> <a href="https://github.com/S-AI-Projects/bash/issues/60" target="_blank" rel="noopener noreferrer">#60</a>
               </span>
               <span class="task-meta-item"><strong>Exercise:</strong> <code>piecing-it-together</code></span>
-              <span class="task-meta-item">
-                <strong>Files Changed:</strong> 11 (+1,173 / -2)
-              </span>
             </div>
           </div>
 
@@ -133,15 +130,15 @@
           <div class="task-summary-banner">
             <div class="summary-step">
               <span class="summary-step-label label-problem">Problem</span>
-              <p class="summary-step-content">The mathematical exercise piecing-it-together existed in canonical Exercism problem-specifications but had never been ported or implemented for the Bash track.</p>
+              <p class="summary-step-content">The piecing-it-together exercise existed in canonical Exercism specifications but had not yet been ported to the Bash track.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-action">Action</span>
-              <p class="summary-step-content">Authored the complete exercise (+1,173 lines across 11 files): starter stub, 148-line idiomatic reference solution, Jinja2 template, 22 Bats tests, and docs.</p>
+              <p class="summary-step-content">I ported the full exercise: starter stub, integer-constraint reference solution, Jinja2 template, 22 generated Bats tests, docs, and config.json entry.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-outcome">Outcome</span>
-              <p class="summary-step-content">Expanded the Bash track curriculum with an advanced integer arithmetic exercise, achieving 100% test pass rate and full schema compliance.</p>
+              <p class="summary-step-content">In my branch, all 22 Bats tests pass with 0 ShellCheck warnings and configlet lint passes. Submitted PR #102 for review.</p>
             </div>
           </div>
 
@@ -152,7 +149,7 @@
                 <span class="story-heading-dot"></span>
                 What was the problem?
               </div>
-              <p class="story-text">The Bash track had no implementation of <code>piecing-it-together</code>, a challenging mathematical exercise requiring deduction of puzzle grid dimensions from piece counts and ratios. Porting a new exercise requires adhering to strict multi-file conventions across metadata, templates, solutions, and documentation.</p>
+              <p class="story-text">The Bash track lacked an implementation of <code>piecing-it-together</code>, an arithmetic puzzle exercise that deduces valid grid dimensions from piece counts, border counts, and aspect ratios. Porting a canonical exercise requires setting up the stub, reference solution, test template, generated Bats suite, documentation, and track registration.</p>
             </div>
 
             <div class="story-section">
@@ -160,7 +157,7 @@
                 <span class="story-heading-dot"></span>
                 Why did this matter?
               </div>
-              <p class="story-text">Adding high-quality practice problems broadens the track curriculum, testing students' ability to handle complex integer arithmetic, bounds checking, and contradiction detection in Bash.</p>
+              <p class="story-text">Porting missing canonical exercises keeps the Bash track aligned with shared Exercism problem-specifications and adds test coverage for integer constraint solving and contradiction detection in Bash.</p>
             </div>
 
             <div class="story-section">
@@ -172,22 +169,22 @@
           <div class="stepper-item">
             <span class="stepper-num">STEP 01</span>
             <span class="stepper-title">Sync Specifications</span>
-            <span class="stepper-desc">Fetched canonical test cases and problem descriptions from problem-specifications.</span>
+            <span class="stepper-desc">Fetched canonical test cases and problem instructions from problem-specifications.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 02</span>
-            <span class="stepper-title">Author Reference Solution</span>
-            <span class="stepper-desc">Built example.sh (148 lines) implementing quadratic bounds logic and contradiction tests.</span>
+            <span class="stepper-title">Implement Solution</span>
+            <span class="stepper-desc">Built example.sh using integer arithmetic to solve dimension constraints and detect contradictions.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 03</span>
-            <span class="stepper-title">Generate Bats Tests</span>
-            <span class="stepper-desc">Created template.j2 and generated piecing_it_together.bats with 22 comprehensive test cases.</span>
+            <span class="stepper-title">Generate Bats Suite</span>
+            <span class="stepper-desc">Created template.j2 and generated piecing_it_together.bats with 22 test cases.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 04</span>
-            <span class="stepper-title">Complete Documentation</span>
-            <span class="stepper-desc">Wrote instructions.md, introduction.md, tests.toml, config.json, and findings.md.</span>
+            <span class="stepper-title">Add Docs & Config</span>
+            <span class="stepper-desc">Added instructions.md, introduction.md, tests.toml, exercise config.json, and track registration.</span>
           </div>
               </div>
             </div>
@@ -197,15 +194,52 @@
                 <span class="story-heading-dot"></span>
                 What I changed
               </div>
-              <p class="story-text">Authored 11 files (+1,173 lines) introducing <code>exercises/practice/piecing-it-together/</code>: starter script, reference solution with quadratic constraint solving, Jinja2 template, 22 Bats tests, and track registration in <code>config.json</code>.</p>
+              <p class="story-text">I ported <code>exercises/practice/piecing-it-together/</code> including the starter script, reference solution, Jinja2 template, 22 generated Bats tests, documentation files, and track registration in <code>config.json</code>, with design notes in <code>work/R05-T060/findings.md</code>.</p>
             </div>
 
             <div class="story-section">
               <div class="story-heading">
                 <span class="story-heading-dot"></span>
-                Outcome &amp; Impact
+                Outcome &amp; Status
               </div>
-              <p class="story-text">Successfully ported a complete practice exercise to the Bash track. All 22 generated Bats tests pass against the reference implementation.</p>
+              <p class="story-text">I completed the exercise port in my branch, verified that all 22 generated Bats tests pass with 0 ShellCheck warnings and clean <code>bin/configlet lint</code> output, and submitted PR #102 for review.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Validation Checklist
+              </div>
+              <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Test Generation</span>
+                  <span class="verification-desc">bin/generate_tests piecing-it-together generated 22 Bats tests cleanly.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Automated Tests</span>
+                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/piecing-it-together passed 22/22 Bats tests.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Linting (ShellCheck)</span>
+                  <span class="verification-desc">shellcheck -o all on stub and example.sh reported 0 warnings.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Linting (Configlet)</span>
+                  <span class="verification-desc">bin/configlet lint verified exercise metadata and global config.json.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              </div>
             </div>
 
             <!-- Level 3: Expandable Technical Deep Dive -->
@@ -219,7 +253,24 @@
               </summary>
               <div class="tech-details-content">
                 <div class="tech-field">
-                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <span class="tech-field-title">Branch &amp; Scope Metadata</span>
+                  <div class="tech-meta-grid">
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Branch</span>
+                      <span class="tech-meta-value">student/e26b07f1068/R05-T060</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Diff Summary</span>
+                      <span class="tech-meta-value">11 files changed (+1,173 / -2)</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">PR Status</span>
+                      <span class="tech-meta-value">Open · Awaiting Review</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Changed</span>
                   <pre class="tech-code-block"><code>exercises/practice/piecing-it-together/piecing_it_together.sh      |  12 ++
 exercises/practice/piecing-it-together/.meta/example.sh          | 148 +++++++++++++++++++
 exercises/practice/piecing-it-together/.meta/template.j2         |  43 ++++++
@@ -234,43 +285,10 @@ work/R05-T060/findings.md                                        | 600 +++++++++
                 </div>
                 <div class="tech-field">
                   <span class="tech-field-title">Technical Rationale</span>
-                  <p class="story-text" style="font-size: 0.875rem;">The solution implements integer arithmetic equation solving to compute possible row and column counts while rejecting non-integer dimensions or perimeter mismatches.</p>
+                  <p class="story-text" style="font-size: 0.875rem;">Solving the quadratic integer bounds in pure Bash arithmetic finds valid row/column pairs while rejecting non-integer dimensions or inconsistent constraints.</p>
                 </div>
                 <div class="tech-field">
-                  <span class="tech-field-title">Section G Verification Checklist</span>
-                  <div class="verification-list">
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Deterministic Test Generation</span>
-                  <span class="verification-desc">bin/generate_tests piecing-it-together generated 22 tests cleanly.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">All 22 Bats Tests Passed</span>
-                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/piecing-it-together (22/22 passed).</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">ShellCheck Compliance</span>
-                  <span class="verification-desc">shellcheck -o all on both stub and reference solution reported 0 warnings.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Configlet Schema Validation</span>
-                  <span class="verification-desc">bin/configlet lint confirmed exercise metadata and global track config.json.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-                  </div>
-                </div>
-                <div class="tech-field">
-                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <span class="tech-field-title">Commands Executed &amp; Recorded Output</span>
                   <pre class="tech-code-block"><code>$ bin/generate_tests piecing-it-together
 $ bin/validate_one_exercise exercises/practice/piecing-it-together
 # 1..22
@@ -288,7 +306,7 @@ $ bin/configlet lint</code></pre>
               <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/60" target="_blank" rel="noopener noreferrer">#60</a></span>
             </div>
             <a href="https://github.com/S-AI-Projects/bash/pull/102" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Open Pull Request #102
+              View Pull Request #102
               <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>
@@ -326,6 +344,6 @@ $ bin/configlet lint</code></pre>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=3.2"></script>
+  <script src="../assets/js/main.js?v=3.5"></script>
 </body>
 </html>

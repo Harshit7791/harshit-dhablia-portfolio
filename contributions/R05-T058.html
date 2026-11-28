@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R05-T058 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
-  <meta name="description" content="Detailed engineering case study for R05-T058 (Fix resistor-color-trio metadata in config.json) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <meta name="description" content="Detailed engineering case study for R05-T058 (Fix resistor-color-trio metadata in config.json) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, branch changes, and validation evidence.">
   <script>
     (function() {
       try {
@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3.3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,22 +110,19 @@
               <div class="task-badges">
                 <span class="type-badge">Bug Fix &bull; Maintenance</span>
                 <span class="status-badge-open">
-                  <span class="status-dot-pulse"></span> Open
+                  <span class="status-dot-pulse"></span> Open · Awaiting Review
                 </span>
               </div>
             </div>
             <h2 class="task-title">Fix resistor-color-trio metadata in config.json</h2>
             <div class="task-meta-bar">
               <span class="task-meta-item">
-                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/100" target="_blank" rel="noopener noreferrer">#100</a>
+                <strong>Pull Request:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/100" target="_blank" rel="noopener noreferrer">#100</a>
               </span>
               <span class="task-meta-item">
-                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T058</code>
+                <strong>Issue:</strong> <a href="https://github.com/S-AI-Projects/bash/issues/58" target="_blank" rel="noopener noreferrer">#58</a>
               </span>
               <span class="task-meta-item"><strong>Exercise:</strong> <code>resistor-color-trio</code></span>
-              <span class="task-meta-item">
-                <strong>Files Changed:</strong> 2 (+47 / -0)
-              </span>
             </div>
           </div>
 
@@ -133,15 +130,15 @@
           <div class="task-summary-banner">
             <div class="summary-step">
               <span class="summary-step-label label-problem">Problem</span>
-              <p class="summary-step-content">In track-level config.json, the resistor-color-trio exercise metadata omitted 'control_flow_loops' from its topics array despite relying centrally on loops.</p>
+              <p class="summary-step-content">Track-level config.json omitted 'control_flow_loops' from the resistor-color-trio topics array despite its reference solution using loops.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-action">Action</span>
-              <p class="summary-step-content">Audited reference implementation, verified loop dependency (for loop in index lookup and while loop in unit scaling), and added the missing topic alphabetically.</p>
+              <p class="summary-step-content">I inspected example.sh to confirm for and while loop usage, checked valid topic keys, and inserted 'control_flow_loops' alphabetically.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-outcome">Outcome</span>
-              <p class="summary-step-content">Restored syllabus search accuracy, maintained JSON schema compliance, and passed configlet lint.</p>
+              <p class="summary-step-content">In my branch, configlet lint and all 8 exercise Bats tests pass. Submitted PR #100 for review.</p>
             </div>
           </div>
 
@@ -152,7 +149,7 @@
                 <span class="story-heading-dot"></span>
                 What was the problem?
               </div>
-              <p class="story-text">Exercism's website syllabus and topic tagging rely on <code>config.json</code> to map exercises to educational concepts. The <code>resistor-color-trio</code> reference solution uses both a <code>for</code> loop to find color index positions and a <code>while</code> loop to calculate metric prefix exponents, yet the topic tag was completely missing.</p>
+              <p class="story-text">In track-level <code>config.json</code>, the <code>topics</code> array for <code>resistor-color-trio</code> was missing <code>"control_flow_loops"</code>, even though the reference solution relies on both a <code>for</code> loop for color-index lookup and a <code>while</code> loop for metric prefix scaling.</p>
             </div>
 
             <div class="story-section">
@@ -160,7 +157,7 @@
                 <span class="story-heading-dot"></span>
                 Why did this matter?
               </div>
-              <p class="story-text">Inaccurate metadata degrades syllabus indexing, preventing students who filter by 'loops' from discovering this exercise.</p>
+              <p class="story-text">Accurate topic tags in <code>config.json</code> keep exercise metadata consistent with the concepts actually used in the track's reference implementation.</p>
             </div>
 
             <div class="story-section">
@@ -171,23 +168,23 @@
               <div class="investigation-stepper">
           <div class="stepper-item">
             <span class="stepper-num">STEP 01</span>
-            <span class="stepper-title">Audit Implementation</span>
-            <span class="stepper-desc">Inspected example.sh; confirmed presence of for and while loops.</span>
+            <span class="stepper-title">Inspect Solution</span>
+            <span class="stepper-desc">Reviewed example.sh and confirmed it uses both for and while loops.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 02</span>
-            <span class="stepper-title">Check Schema</span>
-            <span class="stepper-desc">Consulted Exercism specification for valid practice exercise topic keys.</span>
+            <span class="stepper-title">Verify Topic Key</span>
+            <span class="stepper-desc">Checked the Exercism schema to confirm 'control_flow_loops' is the valid topic identifier.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 03</span>
             <span class="stepper-title">Update config.json</span>
-            <span class="stepper-desc">Added 'control_flow_loops' to topics in exact alphabetical order.</span>
+            <span class="stepper-desc">Inserted 'control_flow_loops' into the exercise's topics array in alphabetical order.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 04</span>
-            <span class="stepper-title">Run Configlet Lint</span>
-            <span class="stepper-desc">Executed bin/configlet lint to verify formatting and schema validity.</span>
+            <span class="stepper-title">Run Linting & Tests</span>
+            <span class="stepper-desc">Ran bin/configlet lint and bin/validate_one_exercise to confirm schema and test health.</span>
           </div>
               </div>
             </div>
@@ -197,15 +194,45 @@
                 <span class="story-heading-dot"></span>
                 What I changed
               </div>
-              <p class="story-text">Updated <code>config.json</code> to include <code>"control_flow_loops"</code> in the <code>topics</code> list for <code>resistor-color-trio</code>. Documented justification in <code>work/R05-T058/findings.md</code>.</p>
+              <p class="story-text">I added <code>"control_flow_loops"</code> in alphabetical order to the <code>topics</code> array for <code>resistor-color-trio</code> in <code>config.json</code>, and recorded the verification in <code>work/R05-T058/findings.md</code>.</p>
             </div>
 
             <div class="story-section">
               <div class="story-heading">
                 <span class="story-heading-dot"></span>
-                Outcome &amp; Impact
+                Outcome &amp; Status
               </div>
-              <p class="story-text">Ensures curriculum discovery and prerequisite progression accurately reflect the computational concepts required to solve the exercise.</p>
+              <p class="story-text">I updated the metadata in my branch, verified that <code>bin/configlet lint</code> and all 8 Bats tests pass, and submitted PR #100 for review.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Validation Checklist
+              </div>
+              <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Linting (Configlet)</span>
+                  <span class="verification-desc">bin/configlet lint verified config.json schema and alphabetical topic ordering.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Manual Verification</span>
+                  <span class="verification-desc">Confirmed 2-space JSON indentation and valid syntax.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Automated Tests</span>
+                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/resistor-color-trio passed 8/8 Bats tests.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              </div>
             </div>
 
             <!-- Level 3: Expandable Technical Deep Dive -->
@@ -219,50 +246,34 @@
               </summary>
               <div class="tech-details-content">
                 <div class="tech-field">
-                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <span class="tech-field-title">Branch &amp; Scope Metadata</span>
+                  <div class="tech-meta-grid">
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Branch</span>
+                      <span class="tech-meta-value">student/e26b07f1068/R05-T058</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Diff Summary</span>
+                      <span class="tech-meta-value">2 files changed (+47 / -0)</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">PR Status</span>
+                      <span class="tech-meta-value">Open · Awaiting Review</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Changed</span>
                   <pre class="tech-code-block"><code>config.json               |  1 +
 work/R05-T058/findings.md | 46 ++++++++++++++++++++++++++++++++++++++++++++++
 2 files changed, 47 insertions(+), 0 deletions(-)</code></pre>
                 </div>
                 <div class="tech-field">
                   <span class="tech-field-title">Technical Rationale</span>
-                  <p class="story-text" style="font-size: 0.875rem;">Keeping topic arrays alphabetically sorted and strictly aligned with reference solution techniques satisfies Exercism automated linter rules and syllabus indexing.</p>
+                  <p class="story-text" style="font-size: 0.875rem;">Keeping topic arrays alphabetically sorted and aligned with reference-solution techniques satisfies Exercism configlet validation rules.</p>
                 </div>
                 <div class="tech-field">
-                  <span class="tech-field-title">Section G Verification Checklist</span>
-                  <div class="verification-list">
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Configlet Lint Verification</span>
-                  <span class="verification-desc">bin/configlet lint verified config.json with 0 warnings.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">JSON Format Compliance</span>
-                  <span class="verification-desc">Maintained 2-space indentation and valid JSON syntax.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Alphabetical Ordering</span>
-                  <span class="verification-desc">Verified control_flow_loops is correctly alphabetized among topics.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Exercise Validation</span>
-                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/resistor-color-trio passed.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-                  </div>
-                </div>
-                <div class="tech-field">
-                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <span class="tech-field-title">Commands Executed &amp; Recorded Output</span>
                   <pre class="tech-code-block"><code>$ bin/configlet lint
 # Validating config.json ... OK
 $ bin/validate_one_exercise exercises/practice/resistor-color-trio
@@ -278,7 +289,7 @@ $ bin/validate_one_exercise exercises/practice/resistor-color-trio
               <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/58" target="_blank" rel="noopener noreferrer">#58</a></span>
             </div>
             <a href="https://github.com/S-AI-Projects/bash/pull/100" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Open Pull Request #100
+              View Pull Request #100
               <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>
@@ -316,6 +327,6 @@ $ bin/validate_one_exercise exercises/practice/resistor-color-trio
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=3.2"></script>
+  <script src="../assets/js/main.js?v=3.5"></script>
 </body>
 </html>

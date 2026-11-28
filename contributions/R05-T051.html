@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R05-T051 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
-  <meta name="description" content="Detailed engineering case study for R05-T051 (Resolve unexplained exclusion of 'no items' in knapsack) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <meta name="description" content="Detailed engineering case study for R05-T051 (Resolve unexplained exclusion of 'no items' in knapsack) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, branch changes, and validation evidence.">
   <script>
     (function() {
       try {
@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3.3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,22 +110,19 @@
               <div class="task-badges">
                 <span class="type-badge">Bug Fix &bull; Tests</span>
                 <span class="status-badge-open">
-                  <span class="status-dot-pulse"></span> Open
+                  <span class="status-dot-pulse"></span> Open · Awaiting Review
                 </span>
               </div>
             </div>
             <h2 class="task-title">Resolve unexplained exclusion of 'no items' in knapsack</h2>
             <div class="task-meta-bar">
               <span class="task-meta-item">
-                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/92" target="_blank" rel="noopener noreferrer">#92</a>
+                <strong>Pull Request:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/92" target="_blank" rel="noopener noreferrer">#92</a>
               </span>
               <span class="task-meta-item">
-                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T051</code>
+                <strong>Issue:</strong> <a href="https://github.com/S-AI-Projects/bash/issues/6" target="_blank" rel="noopener noreferrer">#6</a>
               </span>
               <span class="task-meta-item"><strong>Exercise:</strong> <code>knapsack</code></span>
-              <span class="task-meta-item">
-                <strong>Files Changed:</strong> 2 (+130 / -1)
-              </span>
             </div>
           </div>
 
@@ -133,15 +130,15 @@
           <div class="task-summary-banner">
             <div class="summary-step">
               <span class="summary-step-label label-problem">Problem</span>
-              <p class="summary-step-content">The canonical test case 'no items' was marked with include = false in tests.toml without explanation, causing ambiguity about test coverage completeness.</p>
+              <p class="summary-step-content">The canonical 'no items' test case was marked include = false in tests.toml without explanation, leaving its intended coverage unclear.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-action">Action</span>
-              <p class="summary-step-content">Investigated upstream problem-specifications history, validated example.sh handles empty item arrays cleanly, and removed the redundant exclusion flag.</p>
+              <p class="summary-step-content">I checked upstream problem-specifications history, verified example.sh handles empty inputs cleanly, and removed the redundant exclusion flag.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-outcome">Outcome</span>
-              <p class="summary-step-content">Synchronized track with upstream specifications, regenerated knapsack.bats with zero unexpected diffs, and passed all 8 Bats tests.</p>
+              <p class="summary-step-content">In my branch, knapsack.bats regenerated with zero diff and all 8 Bats tests pass. Submitted PR #92 for review.</p>
             </div>
           </div>
 
@@ -152,7 +149,7 @@
                 <span class="story-heading-dot"></span>
                 What was the problem?
               </div>
-              <p class="story-text">The Exercism Bash track configuration file <code>exercises/practice/knapsack/.meta/tests.toml</code> contained an unjustified <code>include = false</code> flag on UUID <code>a4d7d2f0-ad8a-460c-86f3-88ba709d41a7</code> ('no items'). This led reviewers and contributors to wonder whether the Bash reference solution was unable to handle zero-item edge cases.</p>
+              <p class="story-text">The exercise configuration file <code>exercises/practice/knapsack/.meta/tests.toml</code> contained an unexplained <code>include = false</code> flag on the legacy <code>'no items'</code> test case. Without a comment or rationale, it was unclear whether the Bash reference solution failed on empty inputs or whether the test was intentionally skipped.</p>
             </div>
 
             <div class="story-section">
@@ -160,7 +157,7 @@
                 <span class="story-heading-dot"></span>
                 Why did this matter?
               </div>
-              <p class="story-text">In upstream Exercism tracks, unexplained test exclusions lead to technical debt, degraded test suite parity across language tracks, and confusion for student learners who compare Bash behavior with other track implementations.</p>
+              <p class="story-text">An unexplained test exclusion makes intended test coverage ambiguous for reviewers and future maintainers, because it looks like an unsupported edge case even when the solution already handles it.</p>
             </div>
 
             <div class="story-section">
@@ -172,22 +169,22 @@
           <div class="stepper-item">
             <span class="stepper-num">STEP 01</span>
             <span class="stepper-title">Identify Exclusion</span>
-            <span class="stepper-desc">Found unexplained include = false in tests.toml on UUID a4d7d2f0.</span>
+            <span class="stepper-desc">Located the unexplained include = false flag on the 'no items' entry in tests.toml.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 02</span>
-            <span class="stepper-title">Inspect Spec History</span>
-            <span class="stepper-desc">Discovered upstream problem-specifications had two UUIDs for 'no items': legacy {} vs modern [].</span>
+            <span class="stepper-title">Check Spec History</span>
+            <span class="stepper-desc">Found upstream problem-specifications had two UUIDs for 'no items': a legacy {} entry and a newer [] entry.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 03</span>
-            <span class="stepper-title">Test Reference Script</span>
-            <span class="stepper-desc">Ran example.sh against empty item inputs; verified Bash handled it returning 0 cleanly.</span>
+            <span class="stepper-title">Test Empty Input</span>
+            <span class="stepper-desc">Ran the reference script against empty item inputs and verified it returned 0 cleanly.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 04</span>
-            <span class="stepper-title">Resolve & Document</span>
-            <span class="stepper-desc">Removed the exclusion flag, re-synced generator, and authored findings.md.</span>
+            <span class="stepper-title">Remove & Document</span>
+            <span class="stepper-desc">Removed the redundant exclusion flag, regenerated tests, and recorded the rationale.</span>
           </div>
               </div>
             </div>
@@ -197,15 +194,52 @@
                 <span class="story-heading-dot"></span>
                 What I changed
               </div>
-              <p class="story-text">Removed the unneeded <code>include = false</code> exclusion on legacy UUID <code>a4d7d2f0...</code> in <code>exercises/practice/knapsack/.meta/tests.toml</code>. Authored a comprehensive 128-line technical analysis in <code>work/R05-T051/findings.md</code> covering canonical UUID lineage, dynamic programming knapsack bounds, and zero-item handling.</p>
+              <p class="story-text">I removed the redundant <code>include = false</code> flag on the legacy <code>'no items'</code> entry in <code>exercises/practice/knapsack/.meta/tests.toml</code>, and documented the canonical test history, empty-input behavior, and technical rationale in <code>work/R05-T051/findings.md</code>.</p>
             </div>
 
             <div class="story-section">
               <div class="story-heading">
                 <span class="story-heading-dot"></span>
-                Outcome &amp; Impact
+                Outcome &amp; Status
               </div>
-              <p class="story-text">Maintains strict parity with canonical Exercism specifications without introducing regressions. All 8 Bats unit tests run and pass cleanly, including <code>ok 1 no items</code>.</p>
+              <p class="story-text">I implemented the change in my branch, verified that <code>knapsack.bats</code> regenerated with zero unexpected diff and all 8 Bats tests pass (including <code>ok 1 no items</code>), and submitted PR #92 for upstream review.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Validation Checklist
+              </div>
+              <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Test Generation</span>
+                  <span class="verification-desc">python3 bin/generate_tests --no-pull knapsack regenerated the suite cleanly.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Diff Verification</span>
+                  <span class="verification-desc">git diff --exit-code knapsack.bats confirmed zero unexpected changes.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Automated Tests</span>
+                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/knapsack passed 8/8 Bats tests.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Linting</span>
+                  <span class="verification-desc">bin/configlet lint passed with 0 errors.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              </div>
             </div>
 
             <!-- Level 3: Expandable Technical Deep Dive -->
@@ -219,50 +253,34 @@
               </summary>
               <div class="tech-details-content">
                 <div class="tech-field">
-                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <span class="tech-field-title">Branch &amp; Scope Metadata</span>
+                  <div class="tech-meta-grid">
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Branch</span>
+                      <span class="tech-meta-value">student/e26b07f1068/R05-T051</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Diff Summary</span>
+                      <span class="tech-meta-value">2 files changed (+130 / -1)</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">PR Status</span>
+                      <span class="tech-meta-value">Open · Awaiting Review</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Changed</span>
                   <pre class="tech-code-block"><code>exercises/practice/knapsack/.meta/tests.toml  |   2 +-
 work/R05-T051/findings.md                     | 128 +++++++++++++++++++++++++
 2 files changed, 130 insertions(+), 1 deletion(-)</code></pre>
                 </div>
                 <div class="tech-field">
                   <span class="tech-field-title">Technical Rationale</span>
-                  <p class="story-text" style="font-size: 0.875rem;">Because the canonical test for 'no items' was already generated via the modern reimplementing UUID (3993a824-c20e-493d-b3c9-ee8a7753ee59), removing the redundant exclusion keeps the TOML metadata synchronized with upstream while producing a zero-byte diff on knapsack.bats.</p>
+                  <p class="story-text" style="font-size: 0.875rem;">Because the canonical 'no items' test was already generated via the newer reimplementing UUID (3993a824-c20e-493d-b3c9-ee8a7753ee59), removing the redundant exclusion on legacy UUID a4d7d2f0-ad8a-460c-86f3-88ba709d41a7 keeps tests.toml aligned with upstream while producing a zero-byte diff on knapsack.bats.</p>
                 </div>
                 <div class="tech-field">
-                  <span class="tech-field-title">Section G Verification Checklist</span>
-                  <div class="verification-list">
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Deterministic Test Generation</span>
-                  <span class="verification-desc">python3 bin/generate_tests --no-pull knapsack generated suite cleanly.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Zero Regressions Diff</span>
-                  <span class="verification-desc">git diff --exit-code knapsack.bats confirmed 0 unexpected changes.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Bats Test Execution</span>
-                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/knapsack (8/8 tests passed).</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Metadata Linting</span>
-                  <span class="verification-desc">bin/configlet lint passed with 0 errors.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-                  </div>
-                </div>
-                <div class="tech-field">
-                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <span class="tech-field-title">Commands Executed &amp; Recorded Output</span>
                   <pre class="tech-code-block"><code>$ python3 bin/generate_tests --no-pull knapsack
 $ git diff --exit-code exercises/practice/knapsack/knapsack.bats
 $ bin/validate_one_exercise exercises/practice/knapsack
@@ -281,7 +299,7 @@ $ bin/configlet lint</code></pre>
               <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/6" target="_blank" rel="noopener noreferrer">#6</a></span>
             </div>
             <a href="https://github.com/S-AI-Projects/bash/pull/92" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Open Pull Request #92
+              View Pull Request #92
               <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>
@@ -319,6 +337,6 @@ $ bin/configlet lint</code></pre>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=3.2"></script>
+  <script src="../assets/js/main.js?v=3.5"></script>
 </body>
 </html>

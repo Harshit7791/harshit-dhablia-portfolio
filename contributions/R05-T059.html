@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R05-T059 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
-  <meta name="description" content="Detailed engineering case study for R05-T059 (Friendlier generator error) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <meta name="description" content="Detailed engineering case study for R05-T059 (Friendlier generator error) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, branch changes, and validation evidence.">
   <script>
     (function() {
       try {
@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3.3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,22 +110,19 @@
               <div class="task-badges">
                 <span class="type-badge">Bug Fix &bull; Tooling</span>
                 <span class="status-badge-open">
-                  <span class="status-dot-pulse"></span> Open
+                  <span class="status-dot-pulse"></span> Open · Awaiting Review
                 </span>
               </div>
             </div>
             <h2 class="task-title">Friendlier generator error</h2>
             <div class="task-meta-bar">
               <span class="task-meta-item">
-                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/101" target="_blank" rel="noopener noreferrer">#101</a>
+                <strong>Pull Request:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/101" target="_blank" rel="noopener noreferrer">#101</a>
               </span>
               <span class="task-meta-item">
-                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T059</code>
+                <strong>Issue:</strong> <a href="https://github.com/S-AI-Projects/bash/issues/59" target="_blank" rel="noopener noreferrer">#59</a>
               </span>
               <span class="task-meta-item"><strong>Exercise:</strong> <code>bin/generate_tests</code></span>
-              <span class="task-meta-item">
-                <strong>Files Changed:</strong> 2 (+195 / -1)
-              </span>
             </div>
           </div>
 
@@ -133,15 +130,15 @@
           <div class="task-summary-banner">
             <div class="summary-step">
               <span class="summary-step-label label-problem">Problem</span>
-              <p class="summary-step-content">When problem-specifications was missing from local cache, bin/generate_tests crashed with an unhandled Python traceback: LookupError: Could not find problem specs.</p>
+              <p class="summary-step-content">When problem-specifications was missing locally, bin/generate_tests crashed with an unhandled LookupError traceback and had an unused import warning.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-action">Action</span>
-              <p class="summary-step-content">Wrapped specs lookup in try...except LookupError, printed actionable recovery instructions to sys.stderr, exited cleanly with status 1, and satisfied ruff linting.</p>
+              <p class="summary-step-content">I wrapped problem_spec_dir() in try...except LookupError, printed setup instructions to sys.stderr with exit code 1, and cleaned up ruff warnings.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-outcome">Outcome</span>
-              <p class="summary-step-content">Transformed confusing crash into helpful developer guidance and eliminated ruff unused-import warnings.</p>
+              <p class="summary-step-content">In my branch, missing specs exit cleanly with actionable guidance, normal runs exit 0, and ruff passes. Submitted PR #101 for review.</p>
             </div>
           </div>
 
@@ -152,7 +149,7 @@
                 <span class="story-heading-dot"></span>
                 What was the problem?
               </div>
-              <p class="story-text">When a new contributor cloned the repository and ran <code>bin/generate_tests</code> without pre-existing cached specifications, Python threw a multi-line raw <code>LookupError</code> traceback. Additionally, an unused <code>import sys</code> on line 13 triggered linter warnings under <code>ruff check</code>.</p>
+              <p class="story-text">Running <code>bin/generate_tests</code> without a local <code>problem-specifications</code> cache caused Python to crash with an unhandled <code>LookupError</code> stack trace. The script also contained an unused <code>import sys</code> flagged by <code>ruff check</code>.</p>
             </div>
 
             <div class="story-section">
@@ -160,7 +157,7 @@
                 <span class="story-heading-dot"></span>
                 Why did this matter?
               </div>
-              <p class="story-text">Developer experience matters in open-source. Cryptic tracebacks intimidate first-time contributors and conceal the simple fix needed (syncing problem-specifications).</p>
+              <p class="story-text">A raw Python traceback hides the straightforward fix—syncing <code>problem-specifications</code>—whereas a clear error message on <code>stderr</code> with a non-zero exit status follows standard CLI behavior.</p>
             </div>
 
             <div class="story-section">
@@ -171,23 +168,23 @@
               <div class="investigation-stepper">
           <div class="stepper-item">
             <span class="stepper-num">STEP 01</span>
-            <span class="stepper-title">Reproduce Traceback</span>
-            <span class="stepper-desc">Set HOME to clean temp directory; observed LookupError crash on bin/generate_tests.</span>
+            <span class="stepper-title">Reproduce Crash</span>
+            <span class="stepper-desc">Ran bin/generate_tests with HOME set to an empty temp directory and observed the LookupError traceback.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 02</span>
-            <span class="stepper-title">Implement Exception Block</span>
-            <span class="stepper-desc">Wrapped problem_spec_dir() in try...except LookupError in main().</span>
+            <span class="stepper-title">Catch LookupError</span>
+            <span class="stepper-desc">Wrapped problem_spec_dir() in a try...except LookupError block inside main().</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 03</span>
-            <span class="stepper-title">Format Actionable Message</span>
-            <span class="stepper-desc">Printed clear step-by-step resolution advice to sys.stderr and exited with code 1.</span>
+            <span class="stepper-title">Add Clear Guidance</span>
+            <span class="stepper-desc">Wrote remediation instructions to sys.stderr and exited cleanly with status code 1.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 04</span>
-            <span class="stepper-title">Lint & Validate</span>
-            <span class="stepper-desc">Ran ruff check bin/generate_tests to ensure unused imports were resolved.</span>
+            <span class="stepper-title">Verify & Lint</span>
+            <span class="stepper-desc">Tested both missing-spec and normal runs and ran ruff check bin/generate_tests.</span>
           </div>
               </div>
             </div>
@@ -197,15 +194,45 @@
                 <span class="story-heading-dot"></span>
                 What I changed
               </div>
-              <p class="story-text">In <code>bin/generate_tests</code>, wrapped <code>problem_spec_dir()</code> call in a <code>try...except LookupError</code> block, emitted constructive remediation commands to <code>sys.stderr</code>, and exited with status <code>1</code>. Documented in <code>work/R05-T059/findings.md</code>.</p>
+              <p class="story-text">I updated <code>bin/generate_tests</code> to catch <code>LookupError</code> from <code>problem_spec_dir()</code>, print actionable sync instructions to <code>sys.stderr</code>, and exit with status <code>1</code>, while resolving the unused import warning. Documented in <code>work/R05-T059/findings.md</code>.</p>
             </div>
 
             <div class="story-section">
               <div class="story-heading">
                 <span class="story-heading-dot"></span>
-                Outcome &amp; Impact
+                Outcome &amp; Status
               </div>
-              <p class="story-text">Provides immediate, actionable guidance to contributors while satisfying Python static analysis (zero <code>ruff</code> warnings).</p>
+              <p class="story-text">I verified in my branch that missing specifications trigger a clean exit code <code>1</code> without a traceback, normal generation exits <code>0</code>, and <code>ruff check</code> reports 0 errors. PR #101 is open for review.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Validation Checklist
+              </div>
+              <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Manual Verification (Error Path)</span>
+                  <span class="verification-desc">HOME=$(mktemp -d) bin/generate_tests printed clean guidance and exited 1.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Test Generation (Normal Path)</span>
+                  <span class="verification-desc">bin/generate_tests --no-pull bob ran normally and exited 0.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Linting (Ruff)</span>
+                  <span class="verification-desc">python3 -m ruff check bin/generate_tests passed with 0 errors.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              </div>
             </div>
 
             <!-- Level 3: Expandable Technical Deep Dive -->
@@ -219,50 +246,34 @@
               </summary>
               <div class="tech-details-content">
                 <div class="tech-field">
-                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <span class="tech-field-title">Branch &amp; Scope Metadata</span>
+                  <div class="tech-meta-grid">
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Branch</span>
+                      <span class="tech-meta-value">student/e26b07f1068/R05-T059</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Diff Summary</span>
+                      <span class="tech-meta-value">2 files changed (+195 / -1)</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">PR Status</span>
+                      <span class="tech-meta-value">Open · Awaiting Review</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Changed</span>
                   <pre class="tech-code-block"><code>bin/generate_tests         | 18 +++++++++++++++---
 work/R05-T059/findings.md  | 177 +++++++++++++++++++++++++++++++++++++++++++++
 2 files changed, 195 insertions(+), 1 deletion(-)</code></pre>
                 </div>
                 <div class="tech-field">
                   <span class="tech-field-title">Technical Rationale</span>
-                  <p class="story-text" style="font-size: 0.875rem;">Directing error messages to sys.stderr and terminating with an explicit non-zero exit status adheres to Unix CLI conventions and prevents broken generator runs from piping tracebacks into shell scripts.</p>
+                  <p class="story-text" style="font-size: 0.875rem;">Sending error output to sys.stderr and returning exit status 1 conforms to Unix CLI conventions and avoids passing Python tracebacks to callers.</p>
                 </div>
                 <div class="tech-field">
-                  <span class="tech-field-title">Section G Verification Checklist</span>
-                  <div class="verification-list">
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Missing Specs Error Catch</span>
-                  <span class="verification-desc">HOME=$(mktemp -d) bin/generate_tests printed clean advice, exited 1.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Normal Operation Exit Code</span>
-                  <span class="verification-desc">bin/generate_tests --no-pull bob executed normally and exited 0.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Ruff Linter Clean</span>
-                  <span class="verification-desc">python3 -m ruff check bin/generate_tests passed with 0 errors.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">ShellCheck Audit</span>
-                  <span class="verification-desc">Repository shell scripts pass linting checks.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-                  </div>
-                </div>
-                <div class="tech-field">
-                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <span class="tech-field-title">Commands Executed &amp; Recorded Output</span>
                   <pre class="tech-code-block"><code>$ HOME=$(mktemp -d) bin/generate_tests bob
 # Error: Could not find problem specifications directory.
 # Run 'bin/configlet sync' or clone problem-specifications ...
@@ -280,7 +291,7 @@ $ python3 -m ruff check bin/generate_tests
               <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/59" target="_blank" rel="noopener noreferrer">#59</a></span>
             </div>
             <a href="https://github.com/S-AI-Projects/bash/pull/101" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Open Pull Request #101
+              View Pull Request #101
               <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>
@@ -318,6 +329,6 @@ $ python3 -m ruff check bin/generate_tests
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=3.2"></script>
+  <script src="../assets/js/main.js?v=3.5"></script>
 </body>
 </html>

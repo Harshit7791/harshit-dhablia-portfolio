@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R05-T052 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
-  <meta name="description" content="Detailed engineering case study for R05-T052 (Create .meta/template.j2 for grep) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <meta name="description" content="Detailed engineering case study for R05-T052 (Create .meta/template.j2 for grep) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, branch changes, and validation evidence.">
   <script>
     (function() {
       try {
@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3.3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,22 +110,19 @@
               <div class="task-badges">
                 <span class="type-badge">Tests &bull; Maintenance</span>
                 <span class="status-badge-open">
-                  <span class="status-dot-pulse"></span> Open
+                  <span class="status-dot-pulse"></span> Open · Awaiting Review
                 </span>
               </div>
             </div>
             <h2 class="task-title">Create .meta/template.j2 for grep</h2>
             <div class="task-meta-bar">
               <span class="task-meta-item">
-                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/93" target="_blank" rel="noopener noreferrer">#93</a>
+                <strong>Pull Request:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/93" target="_blank" rel="noopener noreferrer">#93</a>
               </span>
               <span class="task-meta-item">
-                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T052</code>
+                <strong>Issue:</strong> <a href="https://github.com/S-AI-Projects/bash/issues/52" target="_blank" rel="noopener noreferrer">#52</a>
               </span>
               <span class="task-meta-item"><strong>Exercise:</strong> <code>grep</code></span>
-              <span class="task-meta-item">
-                <strong>Files Changed:</strong> 3 (+170 / -1)
-              </span>
             </div>
           </div>
 
@@ -133,15 +130,15 @@
           <div class="task-summary-banner">
             <div class="summary-step">
               <span class="summary-step-label label-problem">Problem</span>
-              <p class="summary-step-content">The grep exercise lacked a Jinja2 test template (.meta/template.j2), preventing automated test suite regeneration from canonical problem-specifications.</p>
+              <p class="summary-step-content">The grep exercise lacked a Jinja2 test template (.meta/template.j2), preventing automated regeneration of grep.bats from canonical specifications.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-action">Action</span>
-              <p class="summary-step-content">Engineered template.j2 with fixture lifecycle hooks (setup/teardown creating Iliad, Midsummer Night, Paradise Lost files) and loop logic for 25 test cases.</p>
+              <p class="summary-step-content">I authored template.j2 with setup/teardown fixture hooks for the required text files and Jinja2 loop logic covering all 25 test cases.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-outcome">Outcome</span>
-              <p class="summary-step-content">Regenerated grep.bats identically to canonical specifications, eliminating manual test maintenance and passing all 25 Bats tests.</p>
+              <p class="summary-step-content">In my branch, grep.bats regenerates cleanly and passes all 25 Bats tests. Submitted PR #93 for review.</p>
             </div>
           </div>
 
@@ -152,7 +149,7 @@
                 <span class="story-heading-dot"></span>
                 What was the problem?
               </div>
-              <p class="story-text">Whenever upstream problem-specifications updated canonical test inputs for <code>grep</code>, maintainers had to manually edit <code>grep.bats</code> because no generator template existed. Running <code>bin/generate_tests grep</code> would fail or overwrite the specialized fixture files required for multiline text matching.</p>
+              <p class="story-text">Because <code>exercises/practice/grep/.meta/template.j2</code> did not exist, maintainers could not run <code>bin/generate_tests grep</code> to regenerate <code>grep.bats</code> from canonical problem-specifications. Any update required manual edits to the Bats file, including managing its multi-file text fixtures.</p>
             </div>
 
             <div class="story-section">
@@ -160,7 +157,7 @@
                 <span class="story-heading-dot"></span>
                 Why did this matter?
               </div>
-              <p class="story-text">Automated test generation guarantees that track tests stay synchronized with global Exercism standards without error-prone manual transcriptions.</p>
+              <p class="story-text">Having a generator template lets maintainers regenerate test suites deterministically when canonical specifications change, instead of editing Bats test files and fixture setup code by hand.</p>
             </div>
 
             <div class="story-section">
@@ -172,22 +169,22 @@
           <div class="stepper-item">
             <span class="stepper-num">STEP 01</span>
             <span class="stepper-title">Analyze Fixtures</span>
-            <span class="stepper-desc">Studied grep.bats to identify required text fixtures (iliad.txt, midsummer-night.txt, paradise-lost.txt).</span>
+            <span class="stepper-desc">Inspected grep.bats to identify the three text fixtures (iliad.txt, midsummer-night.txt, paradise-lost.txt).</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 02</span>
-            <span class="stepper-title">Architect Template</span>
-            <span class="stepper-desc">Drafted template.j2 with setup() and teardown() hooks to manage fixture lifecycle.</span>
+            <span class="stepper-title">Design Template</span>
+            <span class="stepper-desc">Drafted template.j2 with Bats setup() and teardown() hooks to create and clean up fixture files.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 03</span>
-            <span class="stepper-title">Implement CLI Flags</span>
-            <span class="stepper-desc">Mapped canonical test case JSON properties to Bash command-line flag arrays.</span>
+            <span class="stepper-title">Map CLI Flags</span>
+            <span class="stepper-desc">Mapped canonical JSON test properties to Bash flag arrays and multi-file arguments.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 04</span>
             <span class="stepper-title">Verify Parity</span>
-            <span class="stepper-desc">Regenerated grep.bats, confirmed zero spurious diffs, and executed full Bats suite.</span>
+            <span class="stepper-desc">Regenerated grep.bats, checked the diff, and ran the full 25-test Bats suite.</span>
           </div>
               </div>
             </div>
@@ -197,15 +194,45 @@
                 <span class="story-heading-dot"></span>
                 What I changed
               </div>
-              <p class="story-text">Created <code>exercises/practice/grep/.meta/template.j2</code> (63 lines) containing automated fixture file creation in <code>setup()</code>, removal in <code>teardown()</code>, and dynamic Jinja2 loops emitting 25 Bats test cases with multi-file arguments and flags. Documented in <code>work/R05-T052/findings.md</code>.</p>
+              <p class="story-text">I created <code>exercises/practice/grep/.meta/template.j2</code> with <code>setup()</code> and <code>teardown()</code> fixture lifecycle hooks and Jinja2 loops emitting all 25 Bats test cases, and documented the design in <code>work/R05-T052/findings.md</code>.</p>
             </div>
 
             <div class="story-section">
               <div class="story-heading">
                 <span class="story-heading-dot"></span>
-                Outcome &amp; Impact
+                Outcome &amp; Status
               </div>
-              <p class="story-text">Grep tests can now be regenerated with a single command (<code>bin/generate_tests grep</code>). All 25 Bats unit tests execute and pass cleanly.</p>
+              <p class="story-text">I implemented the template in my branch, verified that <code>bin/generate_tests --no-pull grep</code> reproduces all 25 tests and passes <code>bin/validate_one_exercise</code>, and submitted PR #93 for review.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Validation Checklist
+              </div>
+              <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Test Generation</span>
+                  <span class="verification-desc">bin/generate_tests --no-pull grep parsed template.j2 and emitted all 25 cases.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Automated Tests</span>
+                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/grep passed 25/25 Bats tests.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Linting</span>
+                  <span class="verification-desc">bin/configlet lint verified directory layout and template placement.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              </div>
             </div>
 
             <!-- Level 3: Expandable Technical Deep Dive -->
@@ -219,50 +246,34 @@
               </summary>
               <div class="tech-details-content">
                 <div class="tech-field">
-                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <span class="tech-field-title">Branch &amp; Scope Metadata</span>
+                  <div class="tech-meta-grid">
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Branch</span>
+                      <span class="tech-meta-value">student/e26b07f1068/R05-T052</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Diff Summary</span>
+                      <span class="tech-meta-value">3 files changed (+170 / -1)</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">PR Status</span>
+                      <span class="tech-meta-value">Open · Awaiting Review</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Changed</span>
                   <pre class="tech-code-block"><code>exercises/practice/grep/.meta/template.j2 |  63 +++++++++++++++++++++++
 work/R05-T052/findings.md                 | 107 +++++++++++++++++++++++++++++++++
 3 files changed, 170 insertions(+), 1 deletion(-)</code></pre>
                 </div>
                 <div class="tech-field">
                   <span class="tech-field-title">Technical Rationale</span>
-                  <p class="story-text" style="font-size: 0.875rem;">By encapsulating fixture instantiation in Bats setup() and cleanup in teardown(), the template ensures test independence and prevents disk leakage of temporary text files across test runs.</p>
+                  <p class="story-text" style="font-size: 0.875rem;">Encapsulating fixture creation in Bats setup() and cleanup in teardown() keeps each test isolated and prevents temporary text files from leaking across test runs.</p>
                 </div>
                 <div class="tech-field">
-                  <span class="tech-field-title">Section G Verification Checklist</span>
-                  <div class="verification-list">
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Template Syntax Validation</span>
-                  <span class="verification-desc">Jinja2 parsed template.j2 without syntax or escaping defects.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Suite Parity Check</span>
-                  <span class="verification-desc">bin/generate_tests --no-pull grep reproduced all 25 canonical test cases.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Bats Test Execution</span>
-                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/grep (25/25 tests passed).</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Configlet Compliance</span>
-                  <span class="verification-desc">bin/configlet lint verified directory layout and template positioning.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-                  </div>
-                </div>
-                <div class="tech-field">
-                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <span class="tech-field-title">Commands Executed &amp; Recorded Output</span>
                   <pre class="tech-code-block"><code>$ bin/generate_tests --no-pull grep
 $ bin/validate_one_exercise exercises/practice/grep
 # 1..25
@@ -280,7 +291,7 @@ $ bin/configlet lint</code></pre>
               <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/52" target="_blank" rel="noopener noreferrer">#52</a></span>
             </div>
             <a href="https://github.com/S-AI-Projects/bash/pull/93" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Open Pull Request #93
+              View Pull Request #93
               <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>
@@ -318,6 +329,6 @@ $ bin/configlet lint</code></pre>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=3.2"></script>
+  <script src="../assets/js/main.js?v=3.5"></script>
 </body>
 </html>

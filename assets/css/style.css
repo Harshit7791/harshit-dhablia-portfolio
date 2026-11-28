@@ -4356,3 +4356,59 @@ textarea.form-control {
   background: rgba(37,99,235,0.15) !important;
   color: #60a5fa !important;
 }
+
+/* =====================================================
+   CONTRIBUTIONS CASE-STUDY POLISH (v3.5)
+   ===================================================== */
+
+.task-card {
+  scroll-margin-top: 96px;
+}
+
+.tech-code-block,
+.tech-details-content code,
+.story-text code,
+.task-meta-item code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tech-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.tech-meta-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.825rem;
+}
+
+.tech-meta-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.tech-meta-value {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .tech-meta-box {
+  background: #151e32;
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .tech-meta-value {
+  color: var(--text-primary);
+}

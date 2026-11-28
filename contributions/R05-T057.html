@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R05-T057 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
-  <meta name="description" content="Detailed engineering case study for R05-T057 (Write instructions.append.md for acronym) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <meta name="description" content="Detailed engineering case study for R05-T057 (Write instructions.append.md for acronym) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, branch changes, and validation evidence.">
   <script>
     (function() {
       try {
@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3.3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,22 +110,19 @@
               <div class="task-badges">
                 <span class="type-badge">Documentation</span>
                 <span class="status-badge-open">
-                  <span class="status-dot-pulse"></span> Open
+                  <span class="status-dot-pulse"></span> Open · Awaiting Review
                 </span>
               </div>
             </div>
             <h2 class="task-title">Write instructions.append.md for acronym</h2>
             <div class="task-meta-bar">
               <span class="task-meta-item">
-                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/99" target="_blank" rel="noopener noreferrer">#99</a>
+                <strong>Pull Request:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/99" target="_blank" rel="noopener noreferrer">#99</a>
               </span>
               <span class="task-meta-item">
-                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T057</code>
+                <strong>Issue:</strong> <a href="https://github.com/S-AI-Projects/bash/issues/57" target="_blank" rel="noopener noreferrer">#57</a>
               </span>
               <span class="task-meta-item"><strong>Exercise:</strong> <code>acronym</code></span>
-              <span class="task-meta-item">
-                <strong>Files Changed:</strong> 3 (+145 / -0)
-              </span>
             </div>
           </div>
 
@@ -133,15 +130,15 @@
           <div class="task-summary-banner">
             <div class="summary-step">
               <span class="summary-step-label label-problem">Problem</span>
-              <p class="summary-step-content">The acronym exercise lacked track-specific guidance, leading students to trigger unintended pathname globbing and word splitting on strings containing punctuation.</p>
+              <p class="summary-step-content">The acronym exercise lacked Bash-specific instructions.append.md notes covering pathname globbing and word-splitting pitfalls on punctuation.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-action">Action</span>
-              <p class="summary-step-content">Authored instructions.append.md explaining set -f noglob controls, safe word boundary splitting, and parameter expansion uppercase conversion (${var^^}).</p>
+              <p class="summary-step-content">I authored instructions.append.md explaining set -f (noglob), safe word splitting, and ${var^^} uppercase conversion, plus a verified test script.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-outcome">Outcome</span>
-              <p class="summary-step-content">Supplied actionable pedagogical guidance preventing common shell pitfalls while maintaining strict Exercism contribution compliance.</p>
+              <p class="summary-step-content">In my branch, the reference script passes all 9 Bats tests and configlet lint passes. Submitted PR #99 for review.</p>
             </div>
           </div>
 
@@ -152,7 +149,7 @@
                 <span class="story-heading-dot"></span>
                 What was the problem?
               </div>
-              <p class="story-text">In Bash, unquoted variable expansion causes pathname expansion (globbing) if input strings contain asterisks or question marks. Students attempting the <code>acronym</code> exercise regularly encountered mysterious file-listing bugs when splitting phrases into words.</p>
+              <p class="story-text">In Bash, unquoted word splitting triggers pathname expansion (globbing) when input strings contain wildcards such as <code>*</code> or <code>?</code>. The <code>acronym</code> exercise had no track-specific <code>instructions.append.md</code> noting these shell behaviors.</p>
             </div>
 
             <div class="story-section">
@@ -160,7 +157,7 @@
                 <span class="story-heading-dot"></span>
                 Why did this matter?
               </div>
-              <p class="story-text">Exercism <code>instructions.append.md</code> files bridge the gap between language-agnostic problem descriptions and track-specific runtime nuances, saving students hours of debugging shell traps.</p>
+              <p class="story-text">Track-specific <code>instructions.append.md</code> files document Bash-specific behavior that is not covered by the shared language-agnostic problem description.</p>
             </div>
 
             <div class="story-section">
@@ -171,23 +168,23 @@
               <div class="investigation-stepper">
           <div class="stepper-item">
             <span class="stepper-num">STEP 01</span>
-            <span class="stepper-title">Analyze Common Traps</span>
-            <span class="stepper-desc">Identified globbing (pathname expansion) and IFS splitting as the primary learner stumbling blocks.</span>
+            <span class="stepper-title">Identify Shell Traps</span>
+            <span class="stepper-desc">Identified pathname expansion (globbing) and IFS word splitting on punctuation as key Bash nuances.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 02</span>
             <span class="stepper-title">Draft Guidance</span>
-            <span class="stepper-desc">Explained set -f (noglob) to disable globbing and parameter expansion for uppercase conversion.</span>
+            <span class="stepper-desc">Documented set -f (noglob), punctuation cleanup, and ${var^^} uppercase conversion.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 03</span>
-            <span class="stepper-title">Verify Solution</span>
-            <span class="stepper-desc">Implemented clean reference in work/R05-T057/solution.sh confirming instructions are accurate.</span>
+            <span class="stepper-title">Verify with Script</span>
+            <span class="stepper-desc">Wrote work/R05-T057/solution.sh following the guidance and ran it against acronym.bats.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 04</span>
-            <span class="stepper-title">Lint Metadata</span>
-            <span class="stepper-desc">Validated file placement and formatting with bin/configlet lint.</span>
+            <span class="stepper-title">Lint Docs</span>
+            <span class="stepper-desc">Checked file placement and formatting with bin/configlet lint.</span>
           </div>
               </div>
             </div>
@@ -197,15 +194,45 @@
                 <span class="story-heading-dot"></span>
                 What I changed
               </div>
-              <p class="story-text">Created <code>exercises/practice/acronym/.docs/instructions.append.md</code> (58 lines) detailing shell globbing avoidance, uppercase conversion (<code>${char^^}</code>), and punctuation sanitation. Provided verified reference code in <code>work/R05-T057/solution.sh</code> and documentation findings in <code>work/R05-T057/findings.md</code>.</p>
+              <p class="story-text">I created <code>exercises/practice/acronym/.docs/instructions.append.md</code> covering globbing prevention, uppercase parameter expansion (<code>${char^^}</code>), and punctuation handling, alongside a reference check in <code>work/R05-T057/solution.sh</code> and notes in <code>work/R05-T057/findings.md</code>.</p>
             </div>
 
             <div class="story-section">
               <div class="story-heading">
                 <span class="story-heading-dot"></span>
-                Outcome &amp; Impact
+                Outcome &amp; Status
               </div>
-              <p class="story-text">Empowers students to write robust shell code that safely handles arbitrary punctuation and whitespace without giving away the complete solution.</p>
+              <p class="story-text">I implemented the documentation in my branch, verified that the test script passes all 9 Bats tests and <code>bin/configlet lint</code> reports 0 errors, and submitted PR #99 for review.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Validation Checklist
+              </div>
+              <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Linting (Configlet)</span>
+                  <span class="verification-desc">bin/configlet lint verified .docs/instructions.append.md path and schema.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Automated Tests</span>
+                  <span class="verification-desc">work/R05-T057/solution.sh and bin/validate_one_exercise passed 9/9 Bats tests.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Documentation Checks</span>
+                  <span class="verification-desc">Checked markdown headings, code fences, and formatting with 0 lint errors.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              </div>
             </div>
 
             <!-- Level 3: Expandable Technical Deep Dive -->
@@ -219,7 +246,24 @@
               </summary>
               <div class="tech-details-content">
                 <div class="tech-field">
-                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <span class="tech-field-title">Branch &amp; Scope Metadata</span>
+                  <div class="tech-meta-grid">
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Branch</span>
+                      <span class="tech-meta-value">student/e26b07f1068/R05-T057</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Diff Summary</span>
+                      <span class="tech-meta-value">3 files changed (+145 / -0)</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">PR Status</span>
+                      <span class="tech-meta-value">Open · Awaiting Review</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Changed</span>
                   <pre class="tech-code-block"><code>exercises/practice/acronym/.docs/instructions.append.md | 58 ++++++++++++++++++
 work/R05-T057/solution.sh                                | 24 +++++++
 work/R05-T057/findings.md                               | 63 ++++++++++++++++++++
@@ -227,43 +271,10 @@ work/R05-T057/findings.md                               | 63 +++++++++++++++++++
                 </div>
                 <div class="tech-field">
                   <span class="tech-field-title">Technical Rationale</span>
-                  <p class="story-text" style="font-size: 0.875rem;">Using set -f ensures that any tokenized words containing glob wildcards are treated as literal characters rather than file pattern matches, a cornerstone of defensive shell programming.</p>
+                  <p class="story-text" style="font-size: 0.875rem;">Enabling set -f disables pathname expansion so tokenized words containing glob characters are treated as literal text rather than filesystem patterns.</p>
                 </div>
                 <div class="tech-field">
-                  <span class="tech-field-title">Section G Verification Checklist</span>
-                  <div class="verification-list">
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Configlet Lint Verification</span>
-                  <span class="verification-desc">bin/configlet lint verified docs path and track schema.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Solution Passes Test Suite</span>
-                  <span class="verification-desc">work/R05-T057/solution.sh passes all 9 Bats tests in acronym.bats.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Markdown Linter</span>
-                  <span class="verification-desc">Zero markdown lint errors, proper code fences and callout alerts.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Full Track Validation</span>
-                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/acronym (9/9 passed).</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-                  </div>
-                </div>
-                <div class="tech-field">
-                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <span class="tech-field-title">Commands Executed &amp; Recorded Output</span>
                   <pre class="tech-code-block"><code>$ bin/configlet lint
 # Checking exercises/practice/acronym/.docs ... OK
 $ bin/validate_one_exercise exercises/practice/acronym
@@ -279,7 +290,7 @@ $ bin/validate_one_exercise exercises/practice/acronym
               <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/57" target="_blank" rel="noopener noreferrer">#57</a></span>
             </div>
             <a href="https://github.com/S-AI-Projects/bash/pull/99" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Open Pull Request #99
+              View Pull Request #99
               <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>
@@ -317,6 +328,6 @@ $ bin/validate_one_exercise exercises/practice/acronym
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=3.2"></script>
+  <script src="../assets/js/main.js?v=3.5"></script>
 </body>
 </html>

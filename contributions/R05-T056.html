@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R05-T056 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
-  <meta name="description" content="Detailed engineering case study for R05-T056 (Document ways to solve matching-brackets) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <meta name="description" content="Detailed engineering case study for R05-T056 (Document ways to solve matching-brackets) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, branch changes, and validation evidence.">
   <script>
     (function() {
       try {
@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3.3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,22 +110,19 @@
               <div class="task-badges">
                 <span class="type-badge">Documentation</span>
                 <span class="status-badge-open">
-                  <span class="status-dot-pulse"></span> Open
+                  <span class="status-dot-pulse"></span> Open · Awaiting Review
                 </span>
               </div>
             </div>
             <h2 class="task-title">Document ways to solve matching-brackets</h2>
             <div class="task-meta-bar">
               <span class="task-meta-item">
-                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/98" target="_blank" rel="noopener noreferrer">#98</a>
+                <strong>Pull Request:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/98" target="_blank" rel="noopener noreferrer">#98</a>
               </span>
               <span class="task-meta-item">
-                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T056</code>
+                <strong>Issue:</strong> <a href="https://github.com/S-AI-Projects/bash/issues/56" target="_blank" rel="noopener noreferrer">#56</a>
               </span>
               <span class="task-meta-item"><strong>Exercise:</strong> <code>matching-brackets</code></span>
-              <span class="task-meta-item">
-                <strong>Files Changed:</strong> 8 (+210 / -0)
-              </span>
             </div>
           </div>
 
@@ -133,15 +130,15 @@
           <div class="task-summary-banner">
             <div class="summary-step">
               <span class="summary-step-label label-problem">Problem</span>
-              <p class="summary-step-content">The matching-brackets exercise lacked approach documentation in .approaches/, leaving students without guidance on idiomatic patterns for nested structure validation.</p>
+              <p class="summary-step-content">The matching-brackets exercise had no .approaches/ documentation, leaving the exercise without documented Bash solution strategies.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-action">Action</span>
-              <p class="summary-step-content">Authored two complete approach guides: 1) O(n) array stack and 2) repeated pair string replacement, complete with code, complexity analysis, and config.json metadata.</p>
+              <p class="summary-step-content">I authored two approach guides (an O(n) array stack and repeated pair string removal) with runnable snippets, complexity notes, and config.json UUIDs.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-outcome">Outcome</span>
-              <p class="summary-step-content">Enriched learning resources for future students, registered valid configlet approach UUIDs, and passed all schema linting.</p>
+              <p class="summary-step-content">In my branch, both snippets validate against test inputs and configlet lint passes. Submitted PR #98 for review.</p>
             </div>
           </div>
 
@@ -152,7 +149,7 @@
                 <span class="story-heading-dot"></span>
                 What was the problem?
               </div>
-              <p class="story-text">Exercism uses <code>.approaches/</code> directories to teach students idiomatic solution patterns after they solve an exercise. The <code>matching-brackets</code> exercise had zero approaches documented, giving students no reference for contrasting stack-based algorithms with shell-specific string manipulations.</p>
+              <p class="story-text">Exercism uses <code>.approaches/</code> directories to present alternative ways to solve an exercise. In this repository, <code>exercises/practice/matching-brackets/</code> had no approach guides comparing stack-based validation with shell string reduction.</p>
             </div>
 
             <div class="story-section">
@@ -160,7 +157,7 @@
                 <span class="story-heading-dot"></span>
                 Why did this matter?
               </div>
-              <p class="story-text">Comprehensive approach guides are key to Exercism's pedagogical mission, helping learners transition from brute-force solutions to clean, efficient programming paradigms.</p>
+              <p class="story-text">Documenting multiple approaches with complexity notes and working snippets gives the exercise complete approach metadata and contrasts algorithmic trade-offs in Bash.</p>
             </div>
 
             <div class="story-section">
@@ -171,23 +168,23 @@
               <div class="investigation-stepper">
           <div class="stepper-item">
             <span class="stepper-num">STEP 01</span>
-            <span class="stepper-title">Analyze Paradigms</span>
-            <span class="stepper-desc">Selected two complementary approaches: array-based LIFO stack vs string replacement.</span>
+            <span class="stepper-title">Select Approaches</span>
+            <span class="stepper-desc">Chose two contrasting strategies: an indexed array stack and repeated pair removal.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 02</span>
-            <span class="stepper-title">Implement Array Stack</span>
-            <span class="stepper-desc">Wrote array-stack/content.md and snippet.sh demonstrating O(n) push/pop logic.</span>
+            <span class="stepper-title">Document Array Stack</span>
+            <span class="stepper-desc">Wrote array-stack/content.md and snippet.sh showing O(n) push/pop validation.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 03</span>
-            <span class="stepper-title">Implement String Replacement</span>
-            <span class="stepper-desc">Wrote repeated-pair-removal/content.md demonstrating ${b//...} parameter expansion.</span>
+            <span class="stepper-title">Document Pair Removal</span>
+            <span class="stepper-desc">Wrote repeated-pair-removal/content.md and snippet.sh using ${b//...} expansion.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 04</span>
-            <span class="stepper-title">Configure Metadata</span>
-            <span class="stepper-desc">Generated UUIDs using configlet uuid and registered approaches in .approaches/config.json.</span>
+            <span class="stepper-title">Register UUIDs</span>
+            <span class="stepper-desc">Generated approach UUIDs with configlet uuid and registered them in .approaches/config.json.</span>
           </div>
               </div>
             </div>
@@ -197,15 +194,52 @@
                 <span class="story-heading-dot"></span>
                 What I changed
               </div>
-              <p class="story-text">Authored 8 new files (+210 lines) in <code>exercises/practice/matching-brackets/.approaches/</code>, including <code>introduction.md</code>, approach explanations, code snippets, and configuration metadata. Documented in <code>work/R05-T056/findings.md</code>.</p>
+              <p class="story-text">I added the <code>.approaches/</code> documentation set for <code>matching-brackets</code>, including <code>introduction.md</code>, two strategy guides with code snippets, <code>.approaches/config.json</code> metadata, and notes in <code>work/R05-T056/findings.md</code>.</p>
             </div>
 
             <div class="story-section">
               <div class="story-heading">
                 <span class="story-heading-dot"></span>
-                Outcome &amp; Impact
+                Outcome &amp; Status
               </div>
-              <p class="story-text">Supplies learners with both theoretical (stack data structure) and pragmatic (shell pattern matching) perspectives. Passed <code>bin/configlet lint</code> schema validation.</p>
+              <p class="story-text">I implemented the approach guides in my branch, verified both code snippets, and confirmed <code>bin/configlet lint</code> and all 20 Bats tests pass. PR #98 is open for upstream review.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Validation Checklist
+              </div>
+              <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Linting (Configlet)</span>
+                  <span class="verification-desc">bin/configlet lint verified .approaches/config.json schema and UUIDs.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Manual Verification</span>
+                  <span class="verification-desc">Both snippet scripts executed against matching-brackets test inputs.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Documentation Checks</span>
+                  <span class="verification-desc">Checked headings, code fences, and relative links across markdown files.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Automated Tests</span>
+                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/matching-brackets passed 20/20 Bats tests.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              </div>
             </div>
 
             <!-- Level 3: Expandable Technical Deep Dive -->
@@ -219,7 +253,24 @@
               </summary>
               <div class="tech-details-content">
                 <div class="tech-field">
-                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <span class="tech-field-title">Branch &amp; Scope Metadata</span>
+                  <div class="tech-meta-grid">
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Branch</span>
+                      <span class="tech-meta-value">student/e26b07f1068/R05-T056</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Diff Summary</span>
+                      <span class="tech-meta-value">8 files changed (+210 / -0)</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">PR Status</span>
+                      <span class="tech-meta-value">Open · Awaiting Review</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Changed</span>
                   <pre class="tech-code-block"><code>exercises/practice/matching-brackets/.approaches/config.json                    | 18 +++
 exercises/practice/matching-brackets/.approaches/introduction.md                | 28 ++++
 exercises/practice/matching-brackets/.approaches/array-stack/content.md         | 52 +++++++++
@@ -231,43 +282,10 @@ work/R05-T056/findings.md                                                       
                 </div>
                 <div class="tech-field">
                   <span class="tech-field-title">Technical Rationale</span>
-                  <p class="story-text" style="font-size: 0.875rem;">Contrasting an O(n) time / O(n) space stack against an O(n^2) worst-case string reduction approach provides a direct lesson in algorithmic complexity within shell environments.</p>
+                  <p class="story-text" style="font-size: 0.875rem;">Contrasting an O(n) time / O(n) space array stack against an O(n^2) worst-case string reduction approach illustrates algorithmic trade-offs in Bash.</p>
                 </div>
                 <div class="tech-field">
-                  <span class="tech-field-title">Section G Verification Checklist</span>
-                  <div class="verification-list">
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Configlet Schema Validation</span>
-                  <span class="verification-desc">bin/configlet lint verified approaches JSON schema and UUID validity.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Snippet Executability</span>
-                  <span class="verification-desc">Both snippet scripts executed and validated against matching-brackets test inputs.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Markdown Formatting</span>
-                  <span class="verification-desc">Validated clean headings, syntax-highlighted code fences, and links.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Bats Suite Integrity</span>
-                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/matching-brackets (20/20 passed).</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-                  </div>
-                </div>
-                <div class="tech-field">
-                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <span class="tech-field-title">Commands Executed &amp; Recorded Output</span>
                   <pre class="tech-code-block"><code>$ bin/configlet lint
 # Checking exercises/practice/matching-brackets/.approaches ... OK
 $ bin/validate_one_exercise exercises/practice/matching-brackets
@@ -283,7 +301,7 @@ $ bin/validate_one_exercise exercises/practice/matching-brackets
               <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/56" target="_blank" rel="noopener noreferrer">#56</a></span>
             </div>
             <a href="https://github.com/S-AI-Projects/bash/pull/98" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Open Pull Request #98
+              View Pull Request #98
               <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>
@@ -321,6 +339,6 @@ $ bin/validate_one_exercise exercises/practice/matching-brackets
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=3.2"></script>
+  <script src="../assets/js/main.js?v=3.5"></script>
 </body>
 </html>

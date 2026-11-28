@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R05-T054 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
-  <meta name="description" content="Detailed engineering case study for R05-T054 (Bring diamond example.sh up to style guide and shellcheck) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <meta name="description" content="Detailed engineering case study for R05-T054 (Bring diamond example.sh up to style guide and shellcheck) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, branch changes, and validation evidence.">
   <script>
     (function() {
       try {
@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3.3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,22 +110,19 @@
               <div class="task-badges">
                 <span class="type-badge">Maintenance &bull; Quality</span>
                 <span class="status-badge-open">
-                  <span class="status-dot-pulse"></span> Open
+                  <span class="status-dot-pulse"></span> Open · Awaiting Review
                 </span>
               </div>
             </div>
             <h2 class="task-title">Bring diamond example.sh up to style guide and shellcheck</h2>
             <div class="task-meta-bar">
               <span class="task-meta-item">
-                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/95" target="_blank" rel="noopener noreferrer">#95</a>
+                <strong>Pull Request:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/95" target="_blank" rel="noopener noreferrer">#95</a>
               </span>
               <span class="task-meta-item">
-                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T054</code>
+                <strong>Issue:</strong> <a href="https://github.com/S-AI-Projects/bash/issues/54" target="_blank" rel="noopener noreferrer">#54</a>
               </span>
               <span class="task-meta-item"><strong>Exercise:</strong> <code>diamond</code></span>
-              <span class="task-meta-item">
-                <strong>Files Changed:</strong> 2 (+136 / -59)
-              </span>
             </div>
           </div>
 
@@ -133,15 +130,15 @@
           <div class="task-summary-banner">
             <div class="summary-step">
               <span class="summary-step-label label-problem">Problem</span>
-              <p class="summary-step-content">The diamond reference solution used legacy Bash syntax, global variables, and failed strict static analysis under shellcheck -o all.</p>
+              <p class="summary-step-content">The diamond reference solution used unscoped global variables, lacked a main "$@" wrapper, and triggered warnings under shellcheck -o all.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-action">Action</span>
-              <p class="summary-step-content">Refactored example.sh to conform to Google Shell Style Guide: scoped variables with local -i, main "$@" wrapper, and proper quoting.</p>
+              <p class="summary-step-content">I refactored example.sh to follow the Google Shell Style Guide: added main "$@", scoped integers with local -i, and quoted expansions.</p>
             </div>
             <div class="summary-step">
               <span class="summary-step-label label-outcome">Outcome</span>
-              <p class="summary-step-content">Zero shellcheck warnings, full adherence to repository POLICIES.md, and 100% passing test validation.</p>
+              <p class="summary-step-content">In my branch, shellcheck -o all reports 0 warnings and all 10 Bats tests pass. Submitted PR #95 for review.</p>
             </div>
           </div>
 
@@ -152,7 +149,7 @@
                 <span class="story-heading-dot"></span>
                 What was the problem?
               </div>
-              <p class="story-text">The reference solution <code>exercises/practice/diamond/.meta/example.sh</code> contained unscoped global variables, lacked a standard <code>main "$@"</code> function wrapper, and triggered several ShellCheck warnings. Reference solutions serve as exemplary code for students, so adhering to strict engineering standards is mandatory.</p>
+              <p class="story-text">The reference solution <code>exercises/practice/diamond/.meta/example.sh</code> used unscoped global variables, lacked a <code>main "$@"</code> entrypoint, and triggered ShellCheck warnings under strict static analysis (<code>shellcheck -o all</code>).</p>
             </div>
 
             <div class="story-section">
@@ -160,7 +157,7 @@
                 <span class="story-heading-dot"></span>
                 Why did this matter?
               </div>
-              <p class="story-text">Maintaining reference solutions that fail linting sets a poor example for students and fails automated continuous integration checks on the repository.</p>
+              <p class="story-text">Repository style policies and CI lint checks require reference solutions to pass ShellCheck cleanly and follow the Google Shell Style Guide.</p>
             </div>
 
             <div class="story-section">
@@ -172,22 +169,22 @@
           <div class="stepper-item">
             <span class="stepper-num">STEP 01</span>
             <span class="stepper-title">Audit Warnings</span>
-            <span class="stepper-desc">Ran shellcheck -o all on example.sh and documented all style violations.</span>
+            <span class="stepper-desc">Ran shellcheck -o all on example.sh and listed each style and scoping issue.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 02</span>
-            <span class="stepper-title">Restructure Code</span>
-            <span class="stepper-desc">Encapsulated logic inside main "$@" and declared local integers using local -i.</span>
+            <span class="stepper-title">Wrap Entrypoint</span>
+            <span class="stepper-desc">Moved top-level execution into main "$@" and scoped integer variables with local -i.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 03</span>
-            <span class="stepper-title">Quote Variables</span>
-            <span class="stepper-desc">Ensured double-quoting of all parameter expansions to prevent word splitting.</span>
+            <span class="stepper-title">Quote Expansions</span>
+            <span class="stepper-desc">Added double quotes around parameter expansions to prevent word splitting.</span>
           </div>
           <div class="stepper-item">
             <span class="stepper-num">STEP 04</span>
             <span class="stepper-title">Validate Compliance</span>
-            <span class="stepper-desc">Ran shellcheck -o all with zero warnings and executed Bats test suite.</span>
+            <span class="stepper-desc">Confirmed 0 warnings under shellcheck -o all and ran all 10 Bats tests.</span>
           </div>
               </div>
             </div>
@@ -197,15 +194,52 @@
                 <span class="story-heading-dot"></span>
                 What I changed
               </div>
-              <p class="story-text">Completely refactored <code>exercises/practice/diamond/.meta/example.sh</code> (+77 / -59 lines). Replaced unstructured procedural code with structured modular functions, explicit input validation, and zero global variable pollution. Authored comprehensive findings in <code>work/R05-T054/findings.md</code>.</p>
+              <p class="story-text">I refactored <code>exercises/practice/diamond/.meta/example.sh</code> into modular functions with a <code>main "$@"</code> entrypoint, explicit input validation, and local variable scoping, and documented the changes in <code>work/R05-T054/findings.md</code>.</p>
             </div>
 
             <div class="story-section">
               <div class="story-heading">
                 <span class="story-heading-dot"></span>
-                Outcome &amp; Impact
+                Outcome &amp; Status
               </div>
-              <p class="story-text">Achieved clean static analysis (0 warnings) under <code>shellcheck -o all</code> while retaining identical output for all 10 diamond test cases.</p>
+              <p class="story-text">I verified in my branch that <code>shellcheck -o all</code> reports 0 warnings and all 10 diamond Bats tests pass, and submitted PR #95 for review.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Validation Checklist
+              </div>
+              <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Linting (ShellCheck)</span>
+                  <span class="verification-desc">shellcheck -o all exercises/practice/diamond/.meta/example.sh reported 0 warnings.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Automated Tests</span>
+                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/diamond passed 10/10 Bats tests.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Style Verification</span>
+                  <span class="verification-desc">Confirmed main "$@" entrypoint, two-space indentation, and local scoping.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Configlet Lint</span>
+                  <span class="verification-desc">bin/configlet lint passed with 0 errors.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              </div>
             </div>
 
             <!-- Level 3: Expandable Technical Deep Dive -->
@@ -219,50 +253,34 @@
               </summary>
               <div class="tech-details-content">
                 <div class="tech-field">
-                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <span class="tech-field-title">Branch &amp; Scope Metadata</span>
+                  <div class="tech-meta-grid">
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Branch</span>
+                      <span class="tech-meta-value">student/e26b07f1068/R05-T054</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">Diff Summary</span>
+                      <span class="tech-meta-value">2 files changed (+136 / -59)</span>
+                    </div>
+                    <div class="tech-meta-box">
+                      <span class="tech-meta-label">PR Status</span>
+                      <span class="tech-meta-value">Open · Awaiting Review</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Changed</span>
                   <pre class="tech-code-block"><code>exercises/practice/diamond/.meta/example.sh |  77 ++++++++++++++---------
 work/R05-T054/findings.md                    |  59 ++++++++++++++++++++++
 2 files changed, 136 insertions(+), 59 deletions(-)</code></pre>
                 </div>
                 <div class="tech-field">
                   <span class="tech-field-title">Technical Rationale</span>
-                  <p class="story-text" style="font-size: 0.875rem;">Declaring integer variables with 'local -i' enforces arithmetic evaluation context natively and guarantees variables do not leak outside function scopes.</p>
+                  <p class="story-text" style="font-size: 0.875rem;">Using local -i keeps integer variables scoped to their functions and enforces arithmetic context without leaking globals.</p>
                 </div>
                 <div class="tech-field">
-                  <span class="tech-field-title">Section G Verification Checklist</span>
-                  <div class="verification-list">
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">ShellCheck Zero Warnings</span>
-                  <span class="verification-desc">shellcheck -o all exercises/practice/diamond/.meta/example.sh (0 warnings).</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Bats Validation</span>
-                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/diamond (10/10 tests passed).</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Google Style Compliance</span>
-                  <span class="verification-desc">main "$@" entrypoint, two-space indentation, capitalized constants.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-              <div class="verification-item">
-                <div class="verification-left">
-                  <span class="verification-name">Configlet Lint</span>
-                  <span class="verification-desc">bin/configlet lint passed with 0 errors.</span>
-                </div>
-                <span class="verification-badge badge-passed">Passed</span>
-              </div>
-                  </div>
-                </div>
-                <div class="tech-field">
-                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <span class="tech-field-title">Commands Executed &amp; Recorded Output</span>
                   <pre class="tech-code-block"><code>$ shellcheck -o all exercises/practice/diamond/.meta/example.sh
 # (exited 0, no output)
 $ bin/validate_one_exercise exercises/practice/diamond
@@ -279,7 +297,7 @@ $ bin/configlet lint</code></pre>
               <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/54" target="_blank" rel="noopener noreferrer">#54</a></span>
             </div>
             <a href="https://github.com/S-AI-Projects/bash/pull/95" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Open Pull Request #95
+              View Pull Request #95
               <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </div>
@@ -317,6 +335,6 @@ $ bin/configlet lint</code></pre>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=3.2"></script>
+  <script src="../assets/js/main.js?v=3.5"></script>
 </body>
 </html>
