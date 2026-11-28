@@ -4,11 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Education &amp; Achievements — Harshit Dhablia</title>
-  <meta name="description" content="Academic background at Newton School of Technology, hackathon initiative on landslide monitoring, and open-source software engineering milestones.">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta name="description" content="Academic foundation at Newton School of Technology, quantitative research & alpha development on WorldQuant BRAIN, collaborative hackathon engineering on landslide monitoring, and open-source software milestones.">
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('portfolio-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -16,9 +24,7 @@
   <header class="site-header">
     <div class="header-container">
       <a href="../index.html" class="brand-link">
-        <div class="brand-logo-icon">
-          &lt;H&#47;&gt;
-        </div>
+        <div class="brand-logo-icon">&lt;H&#47;&gt;</div>
         <div class="brand-text">
           <span class="brand-name">Harshit<span class="brand-dot">.dev</span></span>
           <span class="brand-subtitle">Harshit Dhablia &bull; Portfolio</span>
@@ -33,14 +39,24 @@
         <a href="../projects/index.html" class="nav-link">Projects</a>
         <a href="../education-achievements/index.html" class="nav-link active">Education &amp; Achievements</a>
         <a href="../contact/index.html" class="nav-link">Contact</a>
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Switch to dark mode" title="Switch to dark mode" type="button">
+          <svg class="theme-icon-moon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="theme-icon-sun" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
       </nav>
 
-      <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
+      <!-- Mobile Controls (Theme Toggle + Hamburger) -->
+      <div class="mobile-header-controls">
+        <button class="theme-toggle-btn theme-toggle-btn-mobile" aria-label="Switch to dark mode" title="Switch to dark mode" type="button">
+          <svg class="theme-icon-moon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="theme-icon-sun" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Drawer -->
@@ -51,6 +67,13 @@
       <a href="../projects/index.html" class="nav-link">Projects</a>
       <a href="../education-achievements/index.html" class="nav-link active">Education &amp; Achievements</a>
       <a href="../contact/index.html" class="nav-link">Contact</a>
+      <div class="mobile-drawer-footer">
+        <button class="mobile-drawer-theme-btn theme-toggle-btn" type="button">
+          <svg class="theme-icon-moon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="theme-icon-sun" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span class="theme-toggle-label">Dark Mode</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -60,14 +83,14 @@
 
       <!-- Page Header -->
       <header class="page-header">
-        <span class="page-pretitle">Section 05</span>
+        <span class="page-pretitle">Section 05 &bull; Academic &amp; Professional Development</span>
         <h1 class="page-title">Education &amp; Achievements</h1>
         <p class="page-description">
-          Academic foundation at Newton School of Technology, descriptive account of collaborative hackathon engineering on landslide hazard monitoring, and key software milestones.
+          Academic foundation at Newton School of Technology, quantitative research &amp; alpha modeling on WorldQuant BRAIN, collaborative hackathon engineering on geological hazard detection, and verified open-source software milestones.
         </p>
       </header>
 
-      <!-- Education Section -->
+      <!-- 1. Education Section -->
       <section style="margin-bottom: 3.5rem;">
         <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
           <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-blue);">
@@ -104,7 +127,117 @@
         </div>
       </section>
 
-      <!-- Hackathon Initiative: Landslide Monitoring -->
+      <!-- 2. Quantitative Research & Consulting Milestone -->
+      <section style="margin-bottom: 3.5rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-blue);">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+          Quantitative Research &amp; Alpha Development
+        </h2>
+
+        <div class="quant-feature-card">
+          <div class="quant-header">
+            <div class="quant-title-wrap">
+              <span class="page-pretitle" style="margin-bottom: 0.4rem;">Professional Development &bull; Research Journey</span>
+              <h3 class="quant-title">Quantitative Research &amp; Alpha Development</h3>
+              <div class="quant-role">Quantitative Research Journey &mdash; Aspiring Quant Consultant</div>
+            </div>
+            <span class="quant-status-badge">
+              <span class="status-dot-pulse"></span> Research &amp; Development &bull; Ongoing
+            </span>
+          </div>
+
+          <p class="quant-intro">
+            Exploring quantitative finance through alpha research, mathematical reasoning, data-driven hypotheses, and systematic experimentation on the <strong>WorldQuant BRAIN</strong> platform. Building a foundation in quantitative research, statistical analysis, and algorithmic modeling toward my long-term goal of becoming a <strong>quant consultant</strong>.
+          </p>
+
+          <!-- 4-Stage Progression Grid -->
+          <div class="quant-stage-grid">
+            <div class="quant-stage-card">
+              <div class="quant-stage-header">
+                <span class="quant-stage-num">STAGE 01</span>
+                <span class="quant-stage-status-chip status-chip-active">Active</span>
+              </div>
+              <h4 class="quant-stage-title">Hypothesis &amp; Factor Research</h4>
+              <p class="quant-stage-desc">
+                Formulating quantitative hypotheses on price-volume dynamics, financial statement ratios, and mathematical transforms for cross-sectional market anomalies.
+              </p>
+            </div>
+
+            <div class="quant-stage-card">
+              <div class="quant-stage-header">
+                <span class="quant-stage-num">STAGE 02</span>
+                <span class="quant-stage-status-chip status-chip-active">Simulating</span>
+              </div>
+              <h4 class="quant-stage-title">WorldQuant BRAIN Simulation</h4>
+              <p class="quant-stage-desc">
+                Translating mathematical ideas into testable alpha expressions; analyzing backtest Sharpe ratio, annualized turnover, drawdown, and cross-sectional correlation.
+              </p>
+            </div>
+
+            <div class="quant-stage-card">
+              <div class="quant-stage-header">
+                <span class="quant-stage-num">STAGE 03</span>
+                <span class="quant-stage-status-chip status-chip-active">In Progress</span>
+              </div>
+              <h4 class="quant-stage-title">Mathematical Foundations</h4>
+              <p class="quant-stage-desc">
+                Deepening coursework in discrete mathematics, linear algebra, probability, statistics, and high-performance Python data tooling for quantitative analysis.
+              </p>
+            </div>
+
+            <div class="quant-stage-card">
+              <div class="quant-stage-header">
+                <span class="quant-stage-num">STAGE 04</span>
+                <span class="quant-stage-status-chip status-chip-goal">Career Goal</span>
+              </div>
+              <h4 class="quant-stage-title">Quant Consultant Ambition</h4>
+              <p class="quant-stage-desc">
+                Targeting a career in quantitative research and advisory, aspiring to contribute as a quantitative consultant in systematic asset management post-graduation (2030).
+              </p>
+            </div>
+          </div>
+
+          <!-- Methodology & Academic Convergence -->
+          <div class="quant-details-grid">
+            <div class="quant-box">
+              <div class="quant-box-title">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-blue);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                WorldQuant BRAIN Platform &amp; Methodology
+              </div>
+              <p class="quant-box-text">
+                Conducting alpha research by designing mathematical algorithms that predict relative asset performance. Research emphasizes data hygiene, cross-sectional ranking operators (e.g. <code>rank</code>, <code>z-score</code>, <code>decay_linear</code>), and rigorous evaluation of risk metrics to guard against overfitting and excessive market exposure.
+              </p>
+            </div>
+
+            <div class="quant-box">
+              <div class="quant-box-title">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-cyan);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                Bridging Computer Science &amp; Quantitative Finance
+              </div>
+              <p class="quant-box-text">
+                Leveraging algorithmic problem solving and software craftsmanship cultivated through S&amp;AI open-source contributions to build clean, maintainable quantitative pipelines. Combining mathematical discipline with systematic empirical testing.
+              </p>
+            </div>
+          </div>
+
+          <!-- Research Topic Chips -->
+          <div class="quant-tags-row">
+            <span class="quant-tag-label">Key Research Domains:</span>
+            <span class="quant-tag">Quantitative Research</span>
+            <span class="quant-tag">Alpha Development</span>
+            <span class="quant-tag">WorldQuant BRAIN</span>
+            <span class="quant-tag">Mathematical Problem-Solving</span>
+            <span class="quant-tag">Data Analysis</span>
+            <span class="quant-tag">Algorithmic Thinking</span>
+            <span class="quant-tag">Python Programming</span>
+            <span class="quant-tag">Simulation Analytics</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Hackathon Initiative: Landslide Monitoring -->
       <section style="margin-bottom: 3.5rem;">
         <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
           <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-blue);">
@@ -162,7 +295,7 @@
         </div>
       </section>
 
-      <!-- Engineering Milestones -->
+      <!-- 4. Technical & Academic Milestones -->
       <section>
         <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
           <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-blue);">
@@ -171,7 +304,7 @@
           Technical &amp; Academic Milestones
         </h2>
 
-        <div class="grid-2">
+        <div class="grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
           <div class="info-card">
             <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
               Milestone 01
@@ -183,8 +316,18 @@
           </div>
 
           <div class="info-card">
-            <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
               Milestone 02
+            </div>
+            <h3 class="info-card-title">WorldQuant BRAIN Alpha Modeling</h3>
+            <p class="info-card-text">
+              Formulating mathematical predictive alpha expressions on the WorldQuant BRAIN platform, backtesting equity factor models, and exploring quantitative financial modeling toward long-term quant consulting goals.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+              Milestone 03
             </div>
             <h3 class="info-card-title">3 Deployed AI Educational Web Applications</h3>
             <p class="info-card-text">
@@ -218,10 +361,11 @@
         <a href="https://github.com/Harshit7791" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
         <a href="https://www.linkedin.com/in/harshit-dhablia-49512236b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
         <a href="mailto:harshitdhablia777@gmail.com" class="footer-link">Email</a>
+        <a href="../contact/index.html" class="footer-link">Contact</a>
       </div>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=3.3"></script>
 </body>
 </html>

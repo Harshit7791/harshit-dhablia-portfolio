@@ -384,4 +384,65 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 350);
     });
   }
+
+  // =========================================================================
+  // Global Light/Dark Theme Switcher & Persistence
+  // =========================================================================
+  const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
+  const themeLabels = document.querySelectorAll('.theme-toggle-label');
+
+  function getActiveTheme() {
+    return document.documentElement.getAttribute('data-theme') || 'light';
+  }
+
+  function syncThemeUI(theme) {
+    const isDark = theme === 'dark';
+    const labelText = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+
+    themeToggleBtns.forEach(btn => {
+      btn.setAttribute('aria-label', labelText);
+      btn.setAttribute('title', labelText);
+    });
+
+    themeLabels.forEach(lbl => {
+      lbl.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    });
+  }
+
+  function applyThemeMode(theme, persist = true) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (persist) {
+      try {
+        localStorage.setItem('portfolio-theme', theme);
+      } catch (err) {
+        console.warn('LocalStorage unavailable for theme persistence:', err);
+      }
+    }
+    syncThemeUI(theme);
+  }
+
+  // Bind click listener to all theme toggle buttons across the DOM
+  themeToggleBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const current = getActiveTheme();
+      const nextTheme = current === 'dark' ? 'light' : 'dark';
+      applyThemeMode(nextTheme, true);
+    });
+  });
+
+  // Listen to OS system preference changes (if user hasn't explicitly set localStorage)
+  try {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    mediaQuery.addEventListener('change', (e) => {
+      try {
+        if (!localStorage.getItem('portfolio-theme')) {
+          applyThemeMode(e.matches ? 'dark' : 'light', false);
+        }
+      } catch (err) {}
+    });
+  } catch (err) {}
+
+  // Sync initial labels and attributes on load
+  syncThemeUI(getActiveTheme());
 });

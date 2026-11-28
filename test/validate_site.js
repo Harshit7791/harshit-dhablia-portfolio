@@ -127,6 +127,9 @@ const eduHtml = fs.readFileSync(path.join(rootDir, 'education-achievements/index
 assert(eduHtml.includes('Newton School of Technology'), 'Mentions Newton School of Technology');
 assert(eduHtml.includes('Landslide'), 'Mentions Landslide early-warning hackathon initiative');
 assert(eduHtml.includes('10 S&amp;AI Open-Source Pull Requests') || eduHtml.includes('10 S&AI Open-Source Pull Requests'), 'Includes open-source milestone');
+assert(eduHtml.includes('Quantitative Research &amp; Alpha Development') || eduHtml.includes('Quantitative Research & Alpha Development'), 'Features Quantitative Research & Alpha Development milestone');
+assert(eduHtml.includes('WorldQuant BRAIN'), 'Documents WorldQuant BRAIN research context accurately');
+assert(eduHtml.includes('Aspiring Quant Consultant'), 'Accurately frames career goal as Aspiring Quant Consultant');
 
 // 7. Validate Contact Page
 console.log('\n7. Validating Contact Page:');
@@ -135,6 +138,37 @@ assert(contactHtml.includes('harshitdhablia777@gmail.com'), 'Contains correct em
 assert(contactHtml.includes('https://www.linkedin.com/in/harshit-dhablia-49512236b/'), 'Contains LinkedIn profile URL');
 assert(contactHtml.includes('https://github.com/Harshit7791'), 'Contains GitHub profile URL');
 assert(!contactHtml.toLowerCase().includes('instagram'), 'Does NOT contain Instagram');
+
+// 8. Validate Global Light/Dark Theme System
+console.log('\n8. Validating Global Light/Dark Theme System:');
+const cssContent = fs.readFileSync(path.join(rootDir, 'assets/css/style.css'), 'utf-8');
+const jsContent = fs.readFileSync(path.join(rootDir, 'assets/js/main.js'), 'utf-8');
+
+assert(cssContent.includes('[data-theme="dark"]'), 'CSS master stylesheet defines [data-theme="dark"] design tokens');
+assert(cssContent.includes('.theme-toggle-btn'), 'CSS styles .theme-toggle-btn control');
+assert(jsContent.includes('portfolio-theme'), 'JS manages portfolio-theme localStorage persistence');
+assert(jsContent.includes('themeToggleBtns'), 'JS attaches listeners to themeToggleBtns');
+
+// Verify every HTML file has the theme toggle and anti-FOUC guard
+const htmlPages = [
+  'index.html',
+  'skills/index.html',
+  'skills.html',
+  'contributions/index.html',
+  'contributions.html',
+  'projects/index.html',
+  'projects.html',
+  'education-achievements/index.html',
+  'education-achievements.html',
+  'contact/index.html',
+  'contact.html'
+];
+
+htmlPages.forEach(p => {
+  const pageHtml = fs.readFileSync(path.join(rootDir, p), 'utf-8');
+  assert(pageHtml.includes('id="theme-toggle-btn"'), `${p} contains #theme-toggle-btn`);
+  assert(pageHtml.includes('portfolio-theme'), `${p} contains anti-FOUC theme initialization script`);
+});
 
 // Summary
 console.log('\n====================================================');
