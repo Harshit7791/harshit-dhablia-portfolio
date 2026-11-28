@@ -425,7 +425,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .hero-bio-item {
@@ -448,9 +448,9 @@ a:hover {
 
 .hero-personal-desc {
   font-size: 0.95rem;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--text-secondary);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.15rem;
   max-width: 580px;
 }
 
@@ -461,8 +461,8 @@ a:hover {
   background: var(--bg-surface);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
-  padding: 1.35rem 1.5rem;
-  margin-bottom: 2rem;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.75rem;
   max-width: 580px;
   width: 100%;
   box-shadow: var(--shadow-sm);
@@ -549,7 +549,7 @@ a:hover {
 .mindset-divider {
   height: 1px;
   background: var(--border-subtle);
-  margin: 1rem 0;
+  margin: 0.85rem 0;
 }
 
 .mindset-code-block {
