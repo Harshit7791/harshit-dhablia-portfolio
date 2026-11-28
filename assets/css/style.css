@@ -3131,7 +3131,6 @@ a:hover {
   box-shadow: var(--shadow-md);
   position: relative;
   overflow: hidden;
-  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
 }
 
 .contact-form-card::before {
@@ -3177,20 +3176,6 @@ a:hover {
 textarea.form-control {
   resize: vertical;
   min-height: 130px;
-}
-
-.form-control.is-invalid {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
-}
-
-.field-error {
-  display: none;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #dc2626;
-  margin-top: 0.35rem;
-  line-height: 1.4;
 }
 
 .status-message {
@@ -4188,7 +4173,6 @@ textarea.form-control {
   color: var(--text-primary);
 }
 
-[data-theme="dark"] .form-control,
 [data-theme="dark"] .form-input,
 [data-theme="dark"] .form-textarea,
 [data-theme="dark"] .form-select {
@@ -4197,33 +4181,11 @@ textarea.form-control {
   color: var(--text-primary);
 }
 
-[data-theme="dark"] .form-control:focus,
 [data-theme="dark"] .form-input:focus,
 [data-theme="dark"] .form-textarea:focus,
 [data-theme="dark"] .form-select:focus {
   border-color: var(--primary-blue);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-}
-
-[data-theme="dark"] .form-control.is-invalid {
-  border-color: #f87171;
-  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
-}
-
-[data-theme="dark"] .field-error {
-  color: #fca5a5;
-}
-
-[data-theme="dark"] .status-success {
-  background-color: rgba(16, 185, 129, 0.14);
-  border-color: rgba(52, 211, 153, 0.35);
-  color: #6ee7b7;
-}
-
-[data-theme="dark"] .status-error {
-  background-color: rgba(239, 68, 68, 0.14);
-  border-color: rgba(248, 113, 113, 0.35);
-  color: #fca5a5;
 }
 
 [data-theme="dark"] .form-label {
