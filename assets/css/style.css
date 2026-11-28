@@ -1719,8 +1719,13 @@ a:hover {
    Skills Grid & Cards
    ========================================================================== */
 
+/* ==========================================================================
+   Technical Skills Page — Cohesive Design System (v3.1)
+   ========================================================================== */
+
 .skill-category-block {
-  margin-bottom: 3rem;
+  margin-bottom: 3.5rem;
+  scroll-margin-top: calc(var(--nav-height) + 2rem);
 }
 
 .skill-category-header {
@@ -1728,132 +1733,214 @@ a:hover {
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+}
+
+.skill-category-indicator {
+  display: inline-block;
+  width: 4px;
+  height: 22px;
+  background: linear-gradient(180deg, var(--primary-blue), var(--accent-cyan));
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
 }
 
 .skill-category-title {
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
+}
+
+.skill-category-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+  margin-left: 0.25rem;
 }
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
+  align-items: stretch;
 }
 
 .skill-card {
-  background: linear-gradient(145deg, #ffffff, #fafafa);
-  border: 1px solid var(--border-card);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
-  box-shadow: var(--shadow-xs);
-  transition: all 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
 }
 
 .skill-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--skill-color, var(--primary-blue));
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
 }
 
+.skill-card:focus-within {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Card Header Row */
 .skill-card-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 1rem;
   margin-bottom: 1rem;
-  gap: 0.75rem;
 }
 
 .skill-header-group {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  flex: 1;
 }
 
 .skill-icon-badge {
   width: 44px;
   height: 44px;
   border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  color: var(--primary-blue);
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--font-mono);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   flex-shrink: 0;
-  box-shadow: var(--shadow-xs);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.skill-card:hover .skill-icon-badge {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.skill-title-block {
+  display: flex;
+  flex-direction: column;
 }
 
 .skill-name {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
+.skill-subtitle {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* Standardized, Recruiter-Friendly Status Labels */
 .proficiency-tag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.725rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.3rem 0.75rem;
+  padding: 0.25rem 0.65rem;
   border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .proficiency-learning {
-  background: linear-gradient(135deg, #fef3c7, #fde68a);
-  color: #92400e;
-  border: 1px solid #fcd34d;
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #cbd5e1;
 }
 
 .proficiency-applied {
-  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  background: #eff6ff;
   color: #1d4ed8;
   border: 1px solid #bfdbfe;
 }
 
 .proficiency-tool {
-  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
-  color: #5b21b6;
-  border: 1px solid #ddd6fe;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
 }
 
+/* Skill Card Body */
 .skill-description {
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.6;
   margin-bottom: 1.25rem;
   flex-grow: 1;
 }
 
+.skill-description code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: #f1f5f9;
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+  color: #1e40af;
+  white-space: nowrap;
+}
+
+/* Concrete Evidence & Activity Bullets */
 .skill-features-list {
   list-style: none;
-  font-size: 0.85rem;
-  color: var(--text-muted);
+  font-size: 0.825rem;
+  color: var(--text-secondary);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.45rem;
   padding-top: 0.85rem;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid #f1f5f9;
 }
 
 .skill-features-list li {
   display: flex;
-  align-items: center;
-  gap: 0.45rem;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.5;
 }
 
 .skill-features-list li::before {
-  content: "✓";
-  color: var(--skill-color, var(--primary-blue));
+  content: "•";
+  color: var(--primary-blue);
   font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.skill-features-list li code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: #f8fafc;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -2590,6 +2677,10 @@ textarea.form-control {
   }
 
   .featured-projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
     grid-template-columns: 1fr;
   }
 
