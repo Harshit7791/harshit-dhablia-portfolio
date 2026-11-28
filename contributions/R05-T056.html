@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R05-T056 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
+  <meta name="description" content="Detailed engineering case study for R05-T056 (Document ways to solve matching-brackets) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../index.html" class="brand-link">
+        <div class="brand-logo-icon">&lt;H&#47;&gt;</div>
+        <div class="brand-text">
+          <span class="brand-name">Harshit<span class="brand-dot">.dev</span></span>
+          <span class="brand-subtitle">Harshit Dhablia &bull; Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link">About Me</a>
+        <a href="../skills/index.html" class="nav-link">Skills</a>
+        <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+        <a href="../projects/index.html" class="nav-link">Projects</a>
+        <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+        <a href="../contact/index.html" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+      <a href="../index.html" class="nav-link">About Me</a>
+      <a href="../skills/index.html" class="nav-link">Skills</a>
+      <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+      <a href="../projects/index.html" class="nav-link">Projects</a>
+      <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+      <a href="../contact/index.html" class="nav-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="content-container">
+
+      <!-- Breadcrumbs -->
+      <nav class="case-study-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="index.html">S&amp;AI Contributions</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">R05-T056</span>
+      </nav>
+
+      <!-- Back Link -->
+      <div style="margin-bottom: 1.5rem;">
+        <a href="index.html" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Back to all contributions
+        </a>
+      </div>
+
+      <!-- Main Case Study Container -->
+      <div class="standalone-case-study">
+
+        <!-- R05-T056 -->
+        <article class="task-card" id="R05-T056" data-category="documentation">
+          <!-- Header -->
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T056</span>
+              <div class="task-badges">
+                <span class="type-badge">Documentation</span>
+                <span class="status-badge-open">
+                  <span class="status-dot-pulse"></span> Open
+                </span>
+              </div>
+            </div>
+            <h2 class="task-title">Document ways to solve matching-brackets</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/98" target="_blank" rel="noopener noreferrer">#98</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T056</code>
+              </span>
+              <span class="task-meta-item"><strong>Exercise:</strong> <code>matching-brackets</code></span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 8 (+210 / -0)
+              </span>
+            </div>
+          </div>
+
+          <!-- Level 1: 10-Second Summary Banner -->
+          <div class="task-summary-banner">
+            <div class="summary-step">
+              <span class="summary-step-label label-problem">Problem</span>
+              <p class="summary-step-content">The matching-brackets exercise lacked approach documentation in .approaches/, leaving students without guidance on idiomatic patterns for nested structure validation.</p>
+            </div>
+            <div class="summary-step">
+              <span class="summary-step-label label-action">Action</span>
+              <p class="summary-step-content">Authored two complete approach guides: 1) O(n) array stack and 2) repeated pair string replacement, complete with code, complexity analysis, and config.json metadata.</p>
+            </div>
+            <div class="summary-step">
+              <span class="summary-step-label label-outcome">Outcome</span>
+              <p class="summary-step-content">Enriched learning resources for future students, registered valid configlet approach UUIDs, and passed all schema linting.</p>
+            </div>
+          </div>
+
+          <!-- Level 2: 30-Second Walkthrough Body -->
+          <div class="task-body">
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                What was the problem?
+              </div>
+              <p class="story-text">Exercism uses <code>.approaches/</code> directories to teach students idiomatic solution patterns after they solve an exercise. The <code>matching-brackets</code> exercise had zero approaches documented, giving students no reference for contrasting stack-based algorithms with shell-specific string manipulations.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Why did this matter?
+              </div>
+              <p class="story-text">Comprehensive approach guides are key to Exercism's pedagogical mission, helping learners transition from brute-force solutions to clean, efficient programming paradigms.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                How I investigated it
+              </div>
+              <div class="investigation-stepper">
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 01</span>
+            <span class="stepper-title">Analyze Paradigms</span>
+            <span class="stepper-desc">Selected two complementary approaches: array-based LIFO stack vs string replacement.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 02</span>
+            <span class="stepper-title">Implement Array Stack</span>
+            <span class="stepper-desc">Wrote array-stack/content.md and snippet.sh demonstrating O(n) push/pop logic.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 03</span>
+            <span class="stepper-title">Implement String Replacement</span>
+            <span class="stepper-desc">Wrote repeated-pair-removal/content.md demonstrating ${b//...} parameter expansion.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 04</span>
+            <span class="stepper-title">Configure Metadata</span>
+            <span class="stepper-desc">Generated UUIDs using configlet uuid and registered approaches in .approaches/config.json.</span>
+          </div>
+              </div>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                What I changed
+              </div>
+              <p class="story-text">Authored 8 new files (+210 lines) in <code>exercises/practice/matching-brackets/.approaches/</code>, including <code>introduction.md</code>, approach explanations, code snippets, and configuration metadata. Documented in <code>work/R05-T056/findings.md</code>.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Outcome &amp; Impact
+              </div>
+              <p class="story-text">Supplies learners with both theoretical (stack data structure) and pragmatic (shell pattern matching) perspectives. Passed <code>bin/configlet lint</code> schema validation.</p>
+            </div>
+
+            <!-- Level 3: Expandable Technical Deep Dive -->
+            <details class="task-technical-details" open>
+              <summary class="tech-details-summary">
+                <div class="summary-left">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                  <span>Explore Technical Details &amp; Validation Evidence</span>
+                </div>
+                <span class="summary-arrow">&darr;</span>
+              </summary>
+              <div class="tech-details-content">
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <pre class="tech-code-block"><code>exercises/practice/matching-brackets/.approaches/config.json                    | 18 +++
+exercises/practice/matching-brackets/.approaches/introduction.md                | 28 ++++
+exercises/practice/matching-brackets/.approaches/array-stack/content.md         | 52 +++++++++
+exercises/practice/matching-brackets/.approaches/array-stack/snippet.sh        | 21 ++++
+exercises/practice/matching-brackets/.approaches/repeated-pair-removal/content.md| 48 ++++++++
+exercises/practice/matching-brackets/.approaches/repeated-pair-removal/snippet.sh| 16 +++
+work/R05-T056/findings.md                                                        | 27 +++
+8 files changed, 210 insertions(+), 0 deletions(-)</code></pre>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Technical Rationale</span>
+                  <p class="story-text" style="font-size: 0.875rem;">Contrasting an O(n) time / O(n) space stack against an O(n^2) worst-case string reduction approach provides a direct lesson in algorithmic complexity within shell environments.</p>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Section G Verification Checklist</span>
+                  <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Configlet Schema Validation</span>
+                  <span class="verification-desc">bin/configlet lint verified approaches JSON schema and UUID validity.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Snippet Executability</span>
+                  <span class="verification-desc">Both snippet scripts executed and validated against matching-brackets test inputs.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Markdown Formatting</span>
+                  <span class="verification-desc">Validated clean headings, syntax-highlighted code fences, and links.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Bats Suite Integrity</span>
+                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/matching-brackets (20/20 passed).</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <pre class="tech-code-block"><code>$ bin/configlet lint
+# Checking exercises/practice/matching-brackets/.approaches ... OK
+$ bin/validate_one_exercise exercises/practice/matching-brackets
+# 1..20 ok - all passed</code></pre>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Footer -->
+          <div class="task-footer">
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/56" target="_blank" rel="noopener noreferrer">#56</a></span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/bash/pull/98" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #98
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <nav class="case-study-nav" aria-label="Task Navigation">
+        <a href="R05-T055.html" class="case-study-nav-btn">&larr; Previous: R05-T055</a>
+        <a href="index.html" class="case-study-nav-btn">All Tasks (10)</a>
+        <a href="R05-T057.html" class="case-study-nav-btn">Next: R05-T057 &rarr;</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-brand">
+          <div class="footer-logo-icon">&lt;H&#47;&gt;</div>
+          <div>
+            <div class="footer-title">Harshit Dhablia — Portfolio</div>
+            <div class="footer-desc">B.Tech CSE (AI &amp; ML) &bull; Newton School of Technology &bull; 2026&ndash;2030</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Harshit7791" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/harshit-dhablia-49512236b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="mailto:harshitdhablia777@gmail.com" class="footer-link">Email</a>
+        <a href="../contact/index.html" class="footer-link">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=3.2"></script>
+</body>
+</html>

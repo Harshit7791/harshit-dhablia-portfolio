@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R05-T053 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
+  <meta name="description" content="Detailed engineering case study for R05-T053 (Add missing ocr-numbers test coverage via mutation testing) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../index.html" class="brand-link">
+        <div class="brand-logo-icon">&lt;H&#47;&gt;</div>
+        <div class="brand-text">
+          <span class="brand-name">Harshit<span class="brand-dot">.dev</span></span>
+          <span class="brand-subtitle">Harshit Dhablia &bull; Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link">About Me</a>
+        <a href="../skills/index.html" class="nav-link">Skills</a>
+        <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+        <a href="../projects/index.html" class="nav-link">Projects</a>
+        <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+        <a href="../contact/index.html" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+      <a href="../index.html" class="nav-link">About Me</a>
+      <a href="../skills/index.html" class="nav-link">Skills</a>
+      <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+      <a href="../projects/index.html" class="nav-link">Projects</a>
+      <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+      <a href="../contact/index.html" class="nav-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="content-container">
+
+      <!-- Breadcrumbs -->
+      <nav class="case-study-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="index.html">S&amp;AI Contributions</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">R05-T053</span>
+      </nav>
+
+      <!-- Back Link -->
+      <div style="margin-bottom: 1.5rem;">
+        <a href="index.html" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Back to all contributions
+        </a>
+      </div>
+
+      <!-- Main Case Study Container -->
+      <div class="standalone-case-study">
+
+        <!-- R05-T053 -->
+        <article class="task-card" id="R05-T053" data-category="tests">
+          <!-- Header -->
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T053</span>
+              <div class="task-badges">
+                <span class="type-badge">Tests &bull; Quality</span>
+                <span class="status-badge-open">
+                  <span class="status-dot-pulse"></span> Open
+                </span>
+              </div>
+            </div>
+            <h2 class="task-title">Add missing ocr-numbers test coverage via mutation testing</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/94" target="_blank" rel="noopener noreferrer">#94</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T053</code>
+              </span>
+              <span class="task-meta-item"><strong>Exercise:</strong> <code>ocr-numbers</code></span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 11 (+453 / -1)
+              </span>
+            </div>
+          </div>
+
+          <!-- Level 1: 10-Second Summary Banner -->
+          <div class="task-summary-banner">
+            <div class="summary-step">
+              <span class="summary-step-label label-problem">Problem</span>
+              <p class="summary-step-content">The ocr-numbers test suite tested row-count validation only with a 3-line input, allowing buggy solutions with a flawed modulo check (e.g. % 2 instead of % 4) to pass undetected.</p>
+            </div>
+            <div class="summary-step">
+              <span class="summary-step-label label-action">Action</span>
+              <p class="summary-step-content">Constructed 7 distinct mutant solutions, wrote an automated mutation runner, and injected a 2-line edge test into template.j2 to kill surviving mutants.</p>
+            </div>
+            <div class="summary-step">
+              <span class="summary-step-label label-outcome">Outcome</span>
+              <p class="summary-step-content">Achieved 100% mutation kill rate across all 7 mutants while all 17 canonical Bats tests passed on the reference solution.</p>
+            </div>
+          </div>
+
+          <!-- Level 2: 30-Second Walkthrough Body -->
+          <div class="task-body">
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                What was the problem?
+              </div>
+              <p class="story-text">In OCR Numbers, valid grid representations must have row counts that are exact multiples of 4. Canonical test suites provided error cases for 3 lines (odd), but lacked an error case for 2 lines (even, divisible by 2, but not by 4). A mutated reference solution with <code>(( ${#lines[@]} % 2 != 0 ))</code> falsely passed all tests!</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Why did this matter?
+              </div>
+              <p class="story-text">Mutation testing exposes weak assertions in automated test suites. Without boundary testing between modulo 2 and modulo 4, flawed student implementations could pass the grading harness.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                How I investigated it
+              </div>
+              <div class="investigation-stepper">
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 01</span>
+            <span class="stepper-title">Hypothesize Gap</span>
+            <span class="stepper-desc">Identified that 3 % 2 and 3 % 4 both equal non-zero, creating an undetected mutant loophole.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 02</span>
+            <span class="stepper-title">Author Mutants</span>
+            <span class="stepper-desc">Constructed 7 deliberate mutants in work/R05-T053/ modifying modulo and length validations.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 03</span>
+            <span class="stepper-title">Automate Runner</span>
+            <span class="stepper-desc">Wrote run_mutants.sh to execute Bats tests against each mutant and record kill rates.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 04</span>
+            <span class="stepper-title">Patch Template</span>
+            <span class="stepper-desc">Added a 2-line input test case into template.j2 and regenerated ocr_numbers.bats.</span>
+          </div>
+              </div>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                What I changed
+              </div>
+              <p class="story-text">Enhanced <code>exercises/practice/ocr-numbers/.meta/template.j2</code> with a track-specific 2-line test case, regenerated <code>ocr_numbers.bats</code>, and established a reproducible mutation testing harness (<code>work/R05-T053/run_mutants.sh</code> + 7 mutant scripts).</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Outcome &amp; Impact
+              </div>
+              <p class="story-text">100% mutation kill rate: all 7 faulty implementations are caught and rejected by Bats, strengthening assessment rigor.</p>
+            </div>
+
+            <!-- Level 3: Expandable Technical Deep Dive -->
+            <details class="task-technical-details" open>
+              <summary class="tech-details-summary">
+                <div class="summary-left">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                  <span>Explore Technical Details &amp; Validation Evidence</span>
+                </div>
+                <span class="summary-arrow">&darr;</span>
+              </summary>
+              <div class="tech-details-content">
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <pre class="tech-code-block"><code>exercises/practice/ocr-numbers/.meta/template.j2 |  12 ++
+exercises/practice/ocr-numbers/ocr_numbers.bats   |  11 ++
+work/R05-T053/run_mutants.sh                     |  54 ++++++++
+work/R05-T053/mutant1.sh ... mutant7.sh          | 260 +++++++++++++++++++++++++
+work/R05-T053/findings.md                        | 116 ++++++++++++
+11 files changed, 453 insertions(+), 1 deletion(-)</code></pre>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Technical Rationale</span>
+                  <p class="story-text" style="font-size: 0.875rem;">A 2-line input tests the parity boundary: it is even (passes % 2 == 0) but not a multiple of 4 (fails % 4 == 0). This provably kills the mutant and eliminates false positive test passes.</p>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Section G Verification Checklist</span>
+                  <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Mutation Kill Rate 100%</span>
+                  <span class="verification-desc">work/R05-T053/run_mutants.sh killed all 7/7 mutants.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Reference Solution Pass</span>
+                  <span class="verification-desc">example.sh passed all 17/17 tests in ocr_numbers.bats.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Template Generation Clean</span>
+                  <span class="verification-desc">bin/generate_tests --no-pull ocr-numbers executed cleanly.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Configlet Schema</span>
+                  <span class="verification-desc">bin/configlet lint passed with 0 errors.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <pre class="tech-code-block"><code>$ bash work/R05-T053/run_mutants.sh
+# Mutant 1 (modulo % 2): KILLED (test 14 failed as expected)
+# Mutant 2..7: KILLED
+# Kill Rate: 100% (7/7)
+$ bin/validate_one_exercise exercises/practice/ocr-numbers
+# 1..17 ok - all passed</code></pre>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Footer -->
+          <div class="task-footer">
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/53" target="_blank" rel="noopener noreferrer">#53</a></span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/bash/pull/94" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #94
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <nav class="case-study-nav" aria-label="Task Navigation">
+        <a href="R05-T052.html" class="case-study-nav-btn">&larr; Previous: R05-T052</a>
+        <a href="index.html" class="case-study-nav-btn">All Tasks (10)</a>
+        <a href="R05-T054.html" class="case-study-nav-btn">Next: R05-T054 &rarr;</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-brand">
+          <div class="footer-logo-icon">&lt;H&#47;&gt;</div>
+          <div>
+            <div class="footer-title">Harshit Dhablia — Portfolio</div>
+            <div class="footer-desc">B.Tech CSE (AI &amp; ML) &bull; Newton School of Technology &bull; 2026&ndash;2030</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Harshit7791" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/harshit-dhablia-49512236b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="mailto:harshitdhablia777@gmail.com" class="footer-link">Email</a>
+        <a href="../contact/index.html" class="footer-link">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=3.2"></script>
+</body>
+</html>

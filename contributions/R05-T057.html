@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R05-T057 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
+  <meta name="description" content="Detailed engineering case study for R05-T057 (Write instructions.append.md for acronym) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../index.html" class="brand-link">
+        <div class="brand-logo-icon">&lt;H&#47;&gt;</div>
+        <div class="brand-text">
+          <span class="brand-name">Harshit<span class="brand-dot">.dev</span></span>
+          <span class="brand-subtitle">Harshit Dhablia &bull; Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link">About Me</a>
+        <a href="../skills/index.html" class="nav-link">Skills</a>
+        <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+        <a href="../projects/index.html" class="nav-link">Projects</a>
+        <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+        <a href="../contact/index.html" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+      <a href="../index.html" class="nav-link">About Me</a>
+      <a href="../skills/index.html" class="nav-link">Skills</a>
+      <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+      <a href="../projects/index.html" class="nav-link">Projects</a>
+      <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+      <a href="../contact/index.html" class="nav-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="content-container">
+
+      <!-- Breadcrumbs -->
+      <nav class="case-study-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="index.html">S&amp;AI Contributions</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">R05-T057</span>
+      </nav>
+
+      <!-- Back Link -->
+      <div style="margin-bottom: 1.5rem;">
+        <a href="index.html" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Back to all contributions
+        </a>
+      </div>
+
+      <!-- Main Case Study Container -->
+      <div class="standalone-case-study">
+
+        <!-- R05-T057 -->
+        <article class="task-card" id="R05-T057" data-category="documentation">
+          <!-- Header -->
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T057</span>
+              <div class="task-badges">
+                <span class="type-badge">Documentation</span>
+                <span class="status-badge-open">
+                  <span class="status-dot-pulse"></span> Open
+                </span>
+              </div>
+            </div>
+            <h2 class="task-title">Write instructions.append.md for acronym</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/99" target="_blank" rel="noopener noreferrer">#99</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T057</code>
+              </span>
+              <span class="task-meta-item"><strong>Exercise:</strong> <code>acronym</code></span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 3 (+145 / -0)
+              </span>
+            </div>
+          </div>
+
+          <!-- Level 1: 10-Second Summary Banner -->
+          <div class="task-summary-banner">
+            <div class="summary-step">
+              <span class="summary-step-label label-problem">Problem</span>
+              <p class="summary-step-content">The acronym exercise lacked track-specific guidance, leading students to trigger unintended pathname globbing and word splitting on strings containing punctuation.</p>
+            </div>
+            <div class="summary-step">
+              <span class="summary-step-label label-action">Action</span>
+              <p class="summary-step-content">Authored instructions.append.md explaining set -f noglob controls, safe word boundary splitting, and parameter expansion uppercase conversion (${var^^}).</p>
+            </div>
+            <div class="summary-step">
+              <span class="summary-step-label label-outcome">Outcome</span>
+              <p class="summary-step-content">Supplied actionable pedagogical guidance preventing common shell pitfalls while maintaining strict Exercism contribution compliance.</p>
+            </div>
+          </div>
+
+          <!-- Level 2: 30-Second Walkthrough Body -->
+          <div class="task-body">
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                What was the problem?
+              </div>
+              <p class="story-text">In Bash, unquoted variable expansion causes pathname expansion (globbing) if input strings contain asterisks or question marks. Students attempting the <code>acronym</code> exercise regularly encountered mysterious file-listing bugs when splitting phrases into words.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Why did this matter?
+              </div>
+              <p class="story-text">Exercism <code>instructions.append.md</code> files bridge the gap between language-agnostic problem descriptions and track-specific runtime nuances, saving students hours of debugging shell traps.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                How I investigated it
+              </div>
+              <div class="investigation-stepper">
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 01</span>
+            <span class="stepper-title">Analyze Common Traps</span>
+            <span class="stepper-desc">Identified globbing (pathname expansion) and IFS splitting as the primary learner stumbling blocks.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 02</span>
+            <span class="stepper-title">Draft Guidance</span>
+            <span class="stepper-desc">Explained set -f (noglob) to disable globbing and parameter expansion for uppercase conversion.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 03</span>
+            <span class="stepper-title">Verify Solution</span>
+            <span class="stepper-desc">Implemented clean reference in work/R05-T057/solution.sh confirming instructions are accurate.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 04</span>
+            <span class="stepper-title">Lint Metadata</span>
+            <span class="stepper-desc">Validated file placement and formatting with bin/configlet lint.</span>
+          </div>
+              </div>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                What I changed
+              </div>
+              <p class="story-text">Created <code>exercises/practice/acronym/.docs/instructions.append.md</code> (58 lines) detailing shell globbing avoidance, uppercase conversion (<code>${char^^}</code>), and punctuation sanitation. Provided verified reference code in <code>work/R05-T057/solution.sh</code> and documentation findings in <code>work/R05-T057/findings.md</code>.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Outcome &amp; Impact
+              </div>
+              <p class="story-text">Empowers students to write robust shell code that safely handles arbitrary punctuation and whitespace without giving away the complete solution.</p>
+            </div>
+
+            <!-- Level 3: Expandable Technical Deep Dive -->
+            <details class="task-technical-details" open>
+              <summary class="tech-details-summary">
+                <div class="summary-left">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                  <span>Explore Technical Details &amp; Validation Evidence</span>
+                </div>
+                <span class="summary-arrow">&darr;</span>
+              </summary>
+              <div class="tech-details-content">
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <pre class="tech-code-block"><code>exercises/practice/acronym/.docs/instructions.append.md | 58 ++++++++++++++++++
+work/R05-T057/solution.sh                                | 24 +++++++
+work/R05-T057/findings.md                               | 63 ++++++++++++++++++++
+3 files changed, 145 insertions(+), 0 deletions(-)</code></pre>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Technical Rationale</span>
+                  <p class="story-text" style="font-size: 0.875rem;">Using set -f ensures that any tokenized words containing glob wildcards are treated as literal characters rather than file pattern matches, a cornerstone of defensive shell programming.</p>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Section G Verification Checklist</span>
+                  <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Configlet Lint Verification</span>
+                  <span class="verification-desc">bin/configlet lint verified docs path and track schema.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Solution Passes Test Suite</span>
+                  <span class="verification-desc">work/R05-T057/solution.sh passes all 9 Bats tests in acronym.bats.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Markdown Linter</span>
+                  <span class="verification-desc">Zero markdown lint errors, proper code fences and callout alerts.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Full Track Validation</span>
+                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/acronym (9/9 passed).</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <pre class="tech-code-block"><code>$ bin/configlet lint
+# Checking exercises/practice/acronym/.docs ... OK
+$ bin/validate_one_exercise exercises/practice/acronym
+# 1..9 ok - all passed</code></pre>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Footer -->
+          <div class="task-footer">
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/57" target="_blank" rel="noopener noreferrer">#57</a></span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/bash/pull/99" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #99
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <nav class="case-study-nav" aria-label="Task Navigation">
+        <a href="R05-T056.html" class="case-study-nav-btn">&larr; Previous: R05-T056</a>
+        <a href="index.html" class="case-study-nav-btn">All Tasks (10)</a>
+        <a href="R05-T058.html" class="case-study-nav-btn">Next: R05-T058 &rarr;</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-brand">
+          <div class="footer-logo-icon">&lt;H&#47;&gt;</div>
+          <div>
+            <div class="footer-title">Harshit Dhablia — Portfolio</div>
+            <div class="footer-desc">B.Tech CSE (AI &amp; ML) &bull; Newton School of Technology &bull; 2026&ndash;2030</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Harshit7791" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/harshit-dhablia-49512236b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="mailto:harshitdhablia777@gmail.com" class="footer-link">Email</a>
+        <a href="../contact/index.html" class="footer-link">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=3.2"></script>
+</body>
+</html>

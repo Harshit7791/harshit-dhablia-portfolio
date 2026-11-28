@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R05-T055 Case Study — Harshit Dhablia S&amp;AI Contributions</title>
+  <meta name="description" content="Detailed engineering case study for R05-T055 (Speed up prime-factors example solution) authored by Harshit Dhablia on S-AI-Projects/bash. Full problem breakdown, investigation steps, code diffs, and verification logs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../index.html" class="brand-link">
+        <div class="brand-logo-icon">&lt;H&#47;&gt;</div>
+        <div class="brand-text">
+          <span class="brand-name">Harshit<span class="brand-dot">.dev</span></span>
+          <span class="brand-subtitle">Harshit Dhablia &bull; Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link">About Me</a>
+        <a href="../skills/index.html" class="nav-link">Skills</a>
+        <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+        <a href="../projects/index.html" class="nav-link">Projects</a>
+        <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+        <a href="../contact/index.html" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+      <a href="../index.html" class="nav-link">About Me</a>
+      <a href="../skills/index.html" class="nav-link">Skills</a>
+      <a href="../contributions/index.html" class="nav-link active">S&amp;AI Contributions</a>
+      <a href="../projects/index.html" class="nav-link">Projects</a>
+      <a href="../education-achievements/index.html" class="nav-link">Education &amp; Achievements</a>
+      <a href="../contact/index.html" class="nav-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="content-container">
+
+      <!-- Breadcrumbs -->
+      <nav class="case-study-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="index.html">S&amp;AI Contributions</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">R05-T055</span>
+      </nav>
+
+      <!-- Back Link -->
+      <div style="margin-bottom: 1.5rem;">
+        <a href="index.html" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Back to all contributions
+        </a>
+      </div>
+
+      <!-- Main Case Study Container -->
+      <div class="standalone-case-study">
+
+        <!-- R05-T055 -->
+        <article class="task-card" id="R05-T055" data-category="performance">
+          <!-- Header -->
+          <div class="task-header">
+            <div class="task-header-row">
+              <span class="task-id-badge">R05-T055</span>
+              <div class="task-badges">
+                <span class="type-badge">Performance</span>
+                <span class="status-badge-open">
+                  <span class="status-dot-pulse"></span> Open
+                </span>
+              </div>
+            </div>
+            <h2 class="task-title">Speed up prime-factors example solution</h2>
+            <div class="task-meta-bar">
+              <span class="task-meta-item">
+                <strong>PR:</strong> <a href="https://github.com/S-AI-Projects/bash/pull/96" target="_blank" rel="noopener noreferrer">#96</a>
+              </span>
+              <span class="task-meta-item">
+                <strong>Branch:</strong> <code>student/e26b07f1068/R05-T055</code>
+              </span>
+              <span class="task-meta-item"><strong>Exercise:</strong> <code>prime-factors</code></span>
+              <span class="task-meta-item">
+                <strong>Files Changed:</strong> 3 (+113 / -13)
+              </span>
+            </div>
+          </div>
+
+          <!-- Level 1: 10-Second Summary Banner -->
+          <div class="task-summary-banner">
+            <div class="summary-step">
+              <span class="summary-step-label label-problem">Problem</span>
+              <p class="summary-step-content">The prime-factors example solution tested every integer divisor candidate sequentially (2, 3, 4, 5, 6...), wasting 50% of arithmetic evaluations on redundant even numbers.</p>
+            </div>
+            <div class="summary-step">
+              <span class="summary-step-label label-action">Action</span>
+              <p class="summary-step-content">Extracted factor 2 in an initial while loop, then stepped odd candidate divisors by 2 (p += 2), halving the trial division search space.</p>
+            </div>
+            <div class="summary-step">
+              <span class="summary-step-label label-outcome">Outcome</span>
+              <p class="summary-step-content">Achieved dramatic runtime performance gains on 64-bit integer factorizations while passing all 12 Bats tests.</p>
+            </div>
+          </div>
+
+          <!-- Level 2: 30-Second Walkthrough Body -->
+          <div class="task-body">
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                What was the problem?
+              </div>
+              <p class="story-text">In <code>exercises/practice/prime-factors/.meta/example.sh</code>, the trial division algorithm checked every candidate <code>p++</code> up to $\sqrt{n}$. Because all even numbers greater than 2 are composite, evaluating <code>n % 4 == 0</code>, <code>n % 6 == 0</code>, etc., is mathematically redundant and computationally expensive in an interpreted shell.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Why did this matter?
+              </div>
+              <p class="story-text">Shell arithmetic evaluation (<code>(( ... ))</code>) carries interpreted overhead. On large 64-bit composite test inputs, redundant loop cycles create perceptible delays in automated test harnesses.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                How I investigated it
+              </div>
+              <div class="investigation-stepper">
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 01</span>
+            <span class="stepper-title">Profile Algorithm</span>
+            <span class="stepper-desc">Identified that naive p++ checks all even numbers after 2 unnecessarily.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 02</span>
+            <span class="stepper-title">Extract Even Factor</span>
+            <span class="stepper-desc">Implemented initial while (( n % 2 == 0 )) to consume all factors of 2.</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 03</span>
+            <span class="stepper-title">Step Odd Divisors</span>
+            <span class="stepper-desc">Updated main loop to start at p=3 and step (( p += 2 )) with (( p * p <= n )).</span>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-num">STEP 04</span>
+            <span class="stepper-title">Benchmark Speedup</span>
+            <span class="stepper-desc">Built benchmark script work/R05-T055/fast.sh and verified execution acceleration.</span>
+          </div>
+              </div>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                What I changed
+              </div>
+              <p class="story-text">Refactored <code>example.sh</code> to isolate factor 2 handling, step candidate divisor <code>p</code> by 2 starting at 3, and terminate early when <code>p * p &gt; n</code>. Created benchmark comparison scripts and documentation in <code>work/R05-T055/</code>.</p>
+            </div>
+
+            <div class="story-section">
+              <div class="story-heading">
+                <span class="story-heading-dot"></span>
+                Outcome &amp; Impact
+              </div>
+              <p class="story-text">Halved the inner loop iteration count for odd divisors, significantly speeding up large factorizations while passing all 12 test cases.</p>
+            </div>
+
+            <!-- Level 3: Expandable Technical Deep Dive -->
+            <details class="task-technical-details" open>
+              <summary class="tech-details-summary">
+                <div class="summary-left">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                  <span>Explore Technical Details &amp; Validation Evidence</span>
+                </div>
+                <span class="summary-arrow">&darr;</span>
+              </summary>
+              <div class="tech-details-content">
+                <div class="tech-field">
+                  <span class="tech-field-title">Files Modified &amp; Scope</span>
+                  <pre class="tech-code-block"><code>exercises/practice/prime-factors/.meta/example.sh | 21 ++++++++++----------
+work/R05-T055/fast.sh                             | 32 ++++++++++++++++++++++++++++++
+work/R05-T055/findings.md                         | 60 ++++++++++++++++++++++++++++++++++++++
+3 files changed, 113 insertions(+), 13 deletions(-)</code></pre>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Technical Rationale</span>
+                  <p class="story-text" style="font-size: 0.875rem;">Any integer n has at most one prime factor greater than sqrt(n). Halving the candidate pool from [3..sqrt(n)] to odd numbers only cuts arithmetic evaluations by 50% without altering mathematical correctness.</p>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Section G Verification Checklist</span>
+                  <div class="verification-list">
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Arithmetic Benchmark</span>
+                  <span class="verification-desc">Benchmarked large 64-bit primes showing measurable execution speedup.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Bats Suite Validation</span>
+                  <span class="verification-desc">bin/validate_one_exercise exercises/practice/prime-factors (12/12 passed).</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">ShellCheck Audit</span>
+                  <span class="verification-desc">shellcheck -o all exercises/practice/prime-factors/.meta/example.sh (0 warnings).</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+              <div class="verification-item">
+                <div class="verification-left">
+                  <span class="verification-name">Configlet Compliance</span>
+                  <span class="verification-desc">bin/configlet lint passed cleanly.</span>
+                </div>
+                <span class="verification-badge badge-passed">Passed</span>
+              </div>
+                  </div>
+                </div>
+                <div class="tech-field">
+                  <span class="tech-field-title">Key Verification Commands Executed</span>
+                  <pre class="tech-code-block"><code>$ time bash work/R05-T055/fast.sh 901255291
+# Measured significant reduction in user CPU time
+$ bin/validate_one_exercise exercises/practice/prime-factors
+# 1..12 ok - all passed
+$ bin/configlet lint</code></pre>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Footer -->
+          <div class="task-footer">
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Related Issue: <a href="https://github.com/S-AI-Projects/bash/issues/55" target="_blank" rel="noopener noreferrer">#55</a></span>
+            </div>
+            <a href="https://github.com/S-AI-Projects/bash/pull/96" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Pull Request #96
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <nav class="case-study-nav" aria-label="Task Navigation">
+        <a href="R05-T054.html" class="case-study-nav-btn">&larr; Previous: R05-T054</a>
+        <a href="index.html" class="case-study-nav-btn">All Tasks (10)</a>
+        <a href="R05-T056.html" class="case-study-nav-btn">Next: R05-T056 &rarr;</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-brand">
+          <div class="footer-logo-icon">&lt;H&#47;&gt;</div>
+          <div>
+            <div class="footer-title">Harshit Dhablia — Portfolio</div>
+            <div class="footer-desc">B.Tech CSE (AI &amp; ML) &bull; Newton School of Technology &bull; 2026&ndash;2030</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Harshit7791" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/harshit-dhablia-49512236b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="mailto:harshitdhablia777@gmail.com" class="footer-link">Email</a>
+        <a href="../contact/index.html" class="footer-link">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=3.2"></script>
+</body>
+</html>
