@@ -1917,10 +1917,10 @@ a:hover {
 
 .skill-category-indicator {
   display: inline-block;
-  width: 4px;
-  height: 22px;
-  background: linear-gradient(180deg, var(--primary-blue), var(--accent-cyan));
-  border-radius: var(--radius-full);
+  width: 3px;
+  height: 18px;
+  background: var(--primary-blue);
+  border-radius: 2px;
   flex-shrink: 0;
 }
 
@@ -2326,7 +2326,8 @@ a:hover {
   margin-bottom: 0.25rem;
 }
 
-.context-card-icon {
+.context-card-icon,
+.context-icon-wrap {
   width: 32px;
   height: 32px;
   border-radius: 8px;
@@ -2402,9 +2403,8 @@ a:hover {
   font-weight: 900;
   line-height: 1;
   margin-bottom: 0.35rem;
-  background: linear-gradient(135deg, #2563eb, #06b6d4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--primary-blue);
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
@@ -2606,7 +2606,7 @@ a:hover {
 
 /* Level 1: 10-Second Quick Summary Banner */
 .task-summary-banner {
-  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  background: var(--bg-subtle, #f8fafc);
   border-bottom: 1px solid var(--border-subtle);
   padding: 1.15rem 1.75rem;
   display: grid;
@@ -2914,13 +2914,13 @@ a:hover {
    ========================================================================== */
 
 .project-card {
-  background: linear-gradient(145deg, #ffffff, #fafbff);
+  background: #ffffff;
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
-  padding: 2.35rem;
-  margin-bottom: 2.75rem;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.25s ease;
+  padding: 2.25rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   position: relative;
   overflow: hidden;
 }
@@ -2931,14 +2931,25 @@ a:hover {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: var(--proj-gradient, linear-gradient(90deg, #2563eb, #06b6d4));
+  height: 2px;
+  background: var(--primary-blue);
+  opacity: 0.85;
 }
 
 .project-card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-3px);
-  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+}
+
+.project-badge-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
 }
 
 .project-top-row {
@@ -3061,8 +3072,8 @@ a:hover {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb, #06b6d4);
-  box-shadow: 0 0 0 4px var(--primary-blue-light);
+  background: var(--primary-blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
 }
 
 .edu-institution {
@@ -3094,14 +3105,15 @@ a:hover {
 }
 
 .hackathon-feature-card {
-  background: linear-gradient(145deg, #ffffff, #fbfcfe);
+  background: #ffffff;
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   padding: 2.25rem;
   margin-bottom: 2.5rem;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   position: relative;
   overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .hackathon-feature-card::before {
@@ -3110,8 +3122,9 @@ a:hover {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #f59e0b, #ef4444, #8b5cf6);
+  height: 2px;
+  background: var(--primary-blue);
+  opacity: 0.85;
 }
 
 .hackathon-title {
@@ -3164,10 +3177,11 @@ a:hover {
 }
 
 .contact-icon-box {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
   color: var(--primary-blue);
   display: flex;
   align-items: center;
@@ -3191,11 +3205,11 @@ a:hover {
 }
 
 .contact-form-card {
-  background: linear-gradient(145deg, #ffffff, #fcfdff);
+  background: #ffffff;
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   padding: 2.25rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   position: relative;
   overflow: hidden;
 }
@@ -3206,8 +3220,9 @@ a:hover {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  height: 2px;
+  background: var(--primary-blue);
+  opacity: 0.85;
 }
 
 .form-group {
@@ -4026,27 +4041,33 @@ textarea.form-control {
 }
 
 [data-theme="dark"] .proficiency-applied {
-  background: rgba(59, 130, 246, 0.16);
-  color: #60a5fa;
-  border-color: rgba(59, 130, 246, 0.35);
+  background: rgba(37, 99, 235, 0.15);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.25);
 }
 
 [data-theme="dark"] .proficiency-tool {
-  background: rgba(34, 211, 238, 0.14);
-  color: #38bdf8;
-  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(30, 41, 59, 0.7);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.25);
 }
 
 [data-theme="dark"] .proficiency-learning {
-  background: rgba(251, 191, 36, 0.14);
-  color: #fbbf24;
-  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(30, 41, 59, 0.7);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.25);
 }
 
 /* S&AI Contributions in Dark Mode */
 [data-theme="dark"] .project-context-grid .context-card {
   background: var(--bg-card);
   border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .context-icon-wrap,
+[data-theme="dark"] .context-card-icon {
+  background: rgba(37, 99, 235, 0.15);
+  color: #93c5fd;
 }
 
 [data-theme="dark"] .context-title {
@@ -4063,7 +4084,7 @@ textarea.form-control {
 }
 
 [data-theme="dark"] .stat-number {
-  color: var(--primary-blue);
+  color: #60a5fa;
 }
 
 [data-theme="dark"] .stat-label {
@@ -4093,9 +4114,9 @@ textarea.form-control {
 }
 
 [data-theme="dark"] .filter-pill.active {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: var(--primary-blue);
   color: #ffffff;
-  border-color: #2563eb;
+  border-color: var(--primary-blue);
 }
 
 [data-theme="dark"] .task-card {
@@ -4109,7 +4130,7 @@ textarea.form-control {
 }
 
 [data-theme="dark"] .task-header {
-  background: linear-gradient(180deg, #151e32, #101625);
+  background: var(--bg-card);
   border-bottom-color: var(--border-subtle);
 }
 
@@ -4134,7 +4155,7 @@ textarea.form-control {
 }
 
 [data-theme="dark"] .task-summary-banner {
-  background: #0e1424;
+  background: rgba(15, 23, 42, 0.6);
   border-color: var(--border-subtle);
 }
 
@@ -4234,8 +4255,12 @@ textarea.form-control {
 /* Projects in Dark Mode */
 [data-theme="dark"] .project-card,
 [data-theme="dark"] .fp-card {
-  background: linear-gradient(145deg, #151e32, #111827);
+  background: var(--bg-card);
   border-color: var(--border-card);
+}
+
+[data-theme="dark"] .project-badge-tag {
+  color: #93c5fd;
 }
 
 [data-theme="dark"] .project-card:hover,
@@ -4307,7 +4332,7 @@ textarea.form-control {
 }
 
 [data-theme="dark"] .hackathon-feature-card {
-  background: linear-gradient(145deg, #151e32, #111827);
+  background: var(--bg-card);
   border-color: var(--border-card);
 }
 
@@ -4342,6 +4367,12 @@ textarea.form-control {
 [data-theme="dark"] .contact-form-card {
   background: var(--bg-card);
   border-color: var(--border-card);
+}
+
+[data-theme="dark"] .contact-icon-box {
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(96, 165, 250, 0.25);
+  color: #93c5fd;
 }
 
 [data-theme="dark"] .contact-channel-item {
@@ -4444,15 +4475,15 @@ textarea.form-control {
    ========================================================================== */
 
 .quant-feature-card {
-  background: linear-gradient(145deg, #ffffff, #fafbff);
+  background: #ffffff;
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
-  padding: 2.35rem;
+  padding: 2.25rem;
   margin-bottom: 3.5rem;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   position: relative;
   overflow: hidden;
-  transition: all 0.25s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .quant-feature-card::before {
@@ -4461,12 +4492,13 @@ textarea.form-control {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #2563eb, #06b6d4, #8b5cf6);
+  height: 2px;
+  background: var(--primary-blue);
+  opacity: 0.85;
 }
 
 [data-theme="dark"] .quant-feature-card {
-  background: linear-gradient(145deg, #151e32, #111827);
+  background: var(--bg-card);
   border-color: var(--border-card);
 }
 
@@ -4512,10 +4544,9 @@ textarea.form-control {
   align-items: center;
   gap: 0.45rem;
   font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: #eff6ff;
   color: #1e40af;
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);
@@ -4523,9 +4554,18 @@ textarea.form-control {
 }
 
 [data-theme="dark"] .quant-status-badge {
-  background: rgba(59, 130, 246, 0.16);
+  background: rgba(37, 99, 235, 0.15);
   color: #93c5fd;
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: rgba(96, 165, 250, 0.25);
+}
+
+.status-dot-pulse {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  flex-shrink: 0;
 }
 
 .quant-intro {
