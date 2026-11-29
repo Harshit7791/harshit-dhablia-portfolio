@@ -2,9 +2,7 @@
 
 Personal developer portfolio for **Harshit Dhablia** — B.Tech CSE (AI & ML) student at Newton School of Technology, joined August 2026.
 
-Built with plain HTML, CSS, and JavaScript. No frameworks, no build tools. Light and dark theme supported across all pages. Deployed on Vercel.
-
-**Live Site:** [harshit-portfolio.vercel.app](https://harshit-portfolio.vercel.app) *(or the equivalent Vercel deployment URL)*
+Built with plain HTML, CSS, and JavaScript. No frameworks, no build tools. Light and dark theme supported across all pages.
 
 ---
 
